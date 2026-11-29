@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%90%BE%3C/text%3E%3C/svg%3E">
+  <title>PawHouse &amp; Stay — จองห้องพักสัตว์เลี้ยงออนไลน์</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600&family=Mitr:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/customer.css">
+</head>
+<body>
+<div id="toasts"></div>
+
+<!-- ยังไม่ได้เชื่อมระบบ -->
+<main id="off-view" class="center-wrap hidden">
+  <div class="panel narrow">
+    <h1 class="brand-lg">PawHouse &amp; Stay</h1>
+    <p>ระบบจองห้องออนไลน์ยังไม่เปิดให้บริการ กรุณาติดต่อร้านโดยตรง</p>
+    <p class="note">สำหรับผู้ดูแลระบบ: เข้า <a href="admin.html">หน้าหลังบ้าน</a> เพื่อเชื่อมต่อ Supabase</p>
+  </div>
+</main>
+
+<!-- ยังไม่ได้เข้าสู่ระบบ -->
+<main id="auth-view" class="auth-layout hidden">
+  <section class="auth-hero">
+    <h1 class="brand-lg">PawHouse &amp; Stay</h1>
+    <p class="lead">ฝากน้องหมา น้องแมว และสัตว์เลี้ยงตัวเล็ก<br>เลือกห้อง ดูว่าห้องไหนว่าง แล้วจองได้เองทุกเวลา</p>
+    <ol class="steps">
+      <li>สมัครสมาชิกและยืนยันอีเมล</li>
+      <li>เพิ่มข้อมูลสัตว์เลี้ยงของคุณ</li>
+      <li>เลือกวันที่ แล้วดูห้องที่ว่างตรงกับสัตว์ของคุณ</li>
+      <li>กดจอง พนักงานจะยืนยันให้อีกครั้ง</li>
+    </ol>
+    <div class="rail" aria-hidden="true">
+      <div class="tag t-free"><i></i><b>S01</b><span>ว่าง</span></div>
+      <div class="tag t-busy"><i></i><b>S02</b><span>จองแล้ว</span></div>
+      <div class="tag t-free"><i></i><b>C01</b><span>ว่าง</span></div>
+      <div class="tag t-off"><i></i><b>P05</b><span>ปิดปรับปรุง</span></div>
+    </div>
+  </section>
+
+  <section class="auth-panel">
+    <div class="panel">
+      <div id="auth-forms">
+        <div class="tabs">
+          <button class="tab active" data-auth="login">เข้าสู่ระบบ</button>
+          <button class="tab" data-auth="register">สมัครสมาชิก</button>
+        </div>
+        <form id="login-form">
+          <label>อีเมล <input type="email" name="email" required autocomplete="email"></label>
+          <label>รหัสผ่าน <input type="password" name="password" required minlength="6" autocomplete="current-password"></label>
+          <p id="admin-hint" class="note hidden">🔑 อีเมลผู้ดูแลระบบ — เข้าสู่ระบบแล้วจะไปที่หน้าหลังบ้าน</p>
+          <button class="btn primary block" type="submit">เข้าสู่ระบบ</button>
+        </form>
+        <form id="register-form" class="hidden">
+          <label>ชื่อ-นามสกุล <input type="text" name="full_name" required maxlength="100" autocomplete="name"></label>
+          <label>อีเมล <input type="email" name="email" required autocomplete="email"></label>
+          <label>รหัสผ่าน (อย่างน้อย 6 ตัวอักษร) <input type="password" name="password" required minlength="6" autocomplete="new-password"></label>
+          <p class="note">หลังสมัคร เราจะส่งลิงก์ยืนยันไปที่อีเมล กดยืนยันก่อนจึงเข้าสู่ระบบได้</p>
+          <button class="btn primary block" type="submit">สมัครสมาชิก</button>
+        </form>
+        <p id="auth-msg" class="msg-line"></p>
+      </div>
+      <div id="confirm-panel" class="hidden">
+        <h2>ตรวจอีเมลของคุณ</h2>
+        <p>เราส่งลิงก์ยืนยันไปที่ <b id="confirm-email"></b><br>กดลิงก์ในอีเมล (ดูในสแปมด้วย) แล้วระบบจะพากลับมาเข้าสู่ระบบให้อัตโนมัติ</p>
+        <div class="row">
+          <button class="btn" id="resend-btn">ส่งอีเมลยืนยันอีกครั้ง</button>
+          <button class="btn" id="confirm-back">กลับไปเข้าสู่ระบบ</button>
+        </div>
+        <p id="confirm-msg" class="msg-line"></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- บัญชีนี้ไม่ใช่ลูกค้า -->
+<main id="notcust-view" class="center-wrap hidden">
+  <div class="panel narrow">
+    <h2>บัญชีนี้เป็นบัญชีของทีมงาน</h2>
+    <p>หน้านี้สำหรับลูกค้าจองห้อง กรุณาไปที่หน้าหลังบ้านเพื่อจัดการระบบ</p>
+    <div class="row"><a class="btn primary" href="admin.html">ไปหน้าหลังบ้าน</a><button class="btn" id="notcust-logout">ออกจากระบบ</button></div>
+  </div>
+</main>
+
+<!-- แอปลูกค้า -->
+<div id="app-view" class="hidden">
+  <header class="topbar">
+    <div class="brand">PawHouse &amp; Stay</div>
+    <nav id="nav">
+      <button data-page="rooms" class="active">ห้องพักและการจอง</button>
+      <button data-page="bookings">การจองของฉัน</button>
+      <button data-page="pets">สัตว์เลี้ยงของฉัน</button>
+    </nav>
+    <div class="userbox"><span id="user-name"></span><button class="btn small" id="logout-btn">ออกจากระบบ</button></div>
+  </header>
+
+  <main class="container">
+    <!-- ห้องพัก + สถานะ -->
+    <section id="page-rooms" class="page">
+      <h2>เลือกห้องที่ว่าง</h2>
+      <form id="search-form" class="searchbar">
+        <label>สัตว์เลี้ยงที่จะฝาก <select id="s-pet" required></select></label>
+        <label>วันที่เข้าพัก <input type="date" id="s-start" required></label>
+        <label>วันที่ออก <input type="date" id="s-end" required></label>
+        <button class="btn primary" type="submit">ดูห้องว่าง</button>
+      </form>
+      <p class="note" id="s-hint">ห้องจะถือว่าไม่ว่างตลอดช่วงวันที่เข้าพักถึงวันที่ออก (รวมวันที่ออก)</p>
+
+      <div id="counters" class="counters"></div>
+      <div id="type-filter" class="filters"></div>
+      <div class="rail-bar"></div>
+      <div id="key-board" class="key-board"></div>
+      <div class="legend">
+        <span><i class="sw free"></i>ว่าง กดเพื่อจอง</span>
+        <span><i class="sw busy"></i>ถูกจองในช่วงนี้</span>
+        <span><i class="sw off"></i>ปิดปรับปรุง</span>
+        <span><i class="sw mis"></i>ไม่เหมาะกับสัตว์ที่เลือก</span>
+      </div>
+    </section>
+
+    <section id="page-bookings" class="page hidden">
+      <h2>การจองของฉัน</h2>
+      <p class="note">จองใหม่จะอยู่สถานะ “รอยืนยัน” จนกว่าพนักงานจะยืนยัน ยกเลิกได้ก่อนวันเช็กอิน</p>
+      <div id="bookings-wrap" class="table-wrap"></div>
+    </section>
+
+    <section id="page-pets" class="page hidden">
+      <div class="head-row"><h2>สัตว์เลี้ยงของฉัน</h2><button class="btn primary" id="pet-add">เพิ่มสัตว์เลี้ยง</button></div>
+      <div id="pets-wrap" class="table-wrap"></div>
+    </section>
+  </main>
+</div>
+
+<!-- ยืนยันการจอง -->
+<dialog id="book-dialog">
+  <form id="book-form" method="dialog">
+    <h3>ยืนยันการจองห้อง <span id="bk-room"></span></h3>
+    <dl class="sum">
+      <dt>ประเภทห้อง</dt><dd id="bk-type"></dd>
+      <dt>สัตว์เลี้ยง</dt><dd id="bk-pet"></dd>
+      <dt>เข้าพัก</dt><dd id="bk-range"></dd>
+      <dt>จำนวนคืน</dt><dd id="bk-nights"></dd>
+      <dt>ราคาประมาณ</dt><dd id="bk-total"></dd>
+    </dl>
+    <p class="note">ราคาและการจองจะยืนยันโดยพนักงานอีกครั้ง คุณยังยกเลิกได้ก่อนวันเช็กอิน</p>
+    <p id="bk-msg" class="msg-line"></p>
+    <div class="actions"><button type="button" class="btn" id="bk-cancel">ปิด</button><button type="submit" class="btn primary" id="bk-ok">จองห้องนี้</button></div>
+  </form>
+</dialog>
+
+<!-- เพิ่ม/แก้ไขสัตว์เลี้ยง -->
+<dialog id="pet-dialog">
+  <form id="pet-form" method="dialog">
+    <h3 id="pet-title">เพิ่มสัตว์เลี้ยง</h3>
+    <label>ชื่อ <input name="name" required maxlength="50"></label>
+    <label>ประเภท
+      <select name="type" required>
+        <option value="dog">สุนัข</option><option value="cat">แมว</option><option value="rabbit">กระต่าย</option>
+        <option value="bird">นก</option><option value="hamster">แฮมสเตอร์</option><option value="other">อื่น ๆ</option>
+      </select>
+    </label>
+    <label>สายพันธุ์ <input name="breed" maxlength="50"></label>
+    <label>อายุ (ปี) <input name="age" type="number" min="0" max="40"></label>
+    <div class="actions"><button type="button" class="btn" id="pet-cancel">ยกเลิก</button><button type="submit" class="btn primary">บันทึก</button></div>
+  </form>
+</dialog>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/config.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/connect.js"></script>
+<script src="js/auth-ui.js"></script>
+<script src="js/customer/pets.js"></script>
+<script src="js/customer/rooms.js"></script>
+<script src="js/customer/bookings.js"></script>
+<script src="js/customer/app.js"></script>
+</body>
+</html>

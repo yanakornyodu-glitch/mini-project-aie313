@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%90%BE%3C/text%3E%3C/svg%3E">
+  <title>PawHouse & Stay — ระบบหลังบ้าน (Admin)</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div id="toasts"></div>
+
+<!-- ===================== ยังไม่มีค่าเชื่อมต่อ (config.js ว่าง) ===================== -->
+<!-- ปกติไม่เห็นหน้านี้: ใส่ SUPABASE_URL / SUPABASE_KEY ใน js/config.js แล้วทุกคนเข้าสู่ระบบที่ index.html -->
+<main id="setup-view" class="auth-wrap hidden">
+  <div class="card auth-card">
+    <h1>🐾 PawHouse &amp; Stay</h1>
+    <p class="muted">เชื่อมต่อกับโปรเจกต์ Supabase ของคุณก่อนเริ่มใช้งาน</p>
+    <form id="setup-form">
+      <label>Project URL
+        <input type="url" name="url" required placeholder="https://xxxxxxxx.supabase.co" autocomplete="off" spellcheck="false">
+      </label>
+      <label>Publishable key
+        <input type="text" name="key" required placeholder="sb_publishable_..." autocomplete="off" spellcheck="false">
+      </label>
+      <p class="muted small">
+        หาได้ที่ Supabase → Connect (Project URL) และ Settings → API Keys (Publishable key)<br>
+        ✅ ใส่เฉพาะ <b>Publishable key</b> เท่านั้น &nbsp; ⛔ ห้ามใส่ Secret key / service_role<br>
+        เชื่อมต่อแล้วระบบจะพาไปหน้าเข้าสู่ระบบ (หน้าเดียวกับลูกค้า)
+      </p>
+      <button class="btn primary" type="submit" id="setup-btn">เชื่อมต่อ</button>
+    </form>
+    <p id="setup-msg" class="msg-line"></p>
+  </div>
+</main>
+
+<!-- บัญชีนี้ไม่ใช่ admin -->
+<main id="denied-view" class="auth-wrap hidden">
+  <div class="card auth-card">
+    <h1>⛔ ไม่มีสิทธิ์เข้าหลังบ้าน</h1>
+    <p>บัญชี <b id="denied-email"></b> ยังไม่ได้รับสิทธิ์ Admin</p>
+    <p class="muted small">ต้องใช้อีเมลที่อยู่ในตาราง <code>admin_emails</code> และยืนยันอีเมลแล้ว (หรือให้ Admin เปลี่ยน role ให้)<br>ถ้าเป็นลูกค้า ใช้งานที่หน้าจองห้องได้เลย</p>
+    <div class="row"><a class="btn primary" href="index.html">ไปหน้าลูกค้า</a><button class="btn" id="denied-logout">ออกจากระบบ</button></div>
+  </div>
+</main>
+
+<!-- ===================== ตัวแอป ===================== -->
+<div id="app-view" class="hidden">
+  <header class="topbar">
+    <div class="brand">🐾 PawHouse &amp; Stay <span class="muted small">Admin</span></div>
+    <nav id="nav">
+      <button data-page="dashboard" class="active">📊 Dashboard</button>
+      <button data-page="data">🗂️ จัดการข้อมูล</button>
+      <button data-page="views">👁️ รายงาน (Views)</button>
+      <button data-page="chat">💬 Chat ถามข้อมูล</button>
+      <button data-page="admin">👑 จัดการผู้ใช้</button>
+      <button data-page="settings">⚙️ ตั้งค่า</button>
+    </nav>
+    <div class="userbox">
+      <span id="user-name"></span>
+      <span id="user-role" class="badge"></span>
+      <button class="btn small" id="logout-btn">ออกจากระบบ</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Dashboard -->
+    <section id="page-dashboard" class="page">
+      <h2>Dashboard สรุปผลการวิเคราะห์</h2>
+      <div id="kpis" class="kpis"></div>
+      <div class="grid2">
+        <div class="card"><h3>รายได้รายเดือน: ห้องพัก vs ร้านค้า</h3><p class="muted small">คำถาม: รายได้แต่ละเดือนมาจากส่วนไหนมากกว่ากัน</p><canvas id="ch-monthly"></canvas></div>
+        <div class="card"><h3>ยอดขายสินค้าแยกตามหมวดหมู่</h3><p class="muted small">คำถาม: หมวดสินค้าใดทำรายได้สูงสุด</p><canvas id="ch-category"></canvas></div>
+        <div class="card"><h3>รายได้ตามประเภทห้องพัก</h3><p class="muted small">คำถาม: ห้องประเภทใดสร้างรายได้มากที่สุด</p><canvas id="ch-room"></canvas></div>
+        <div class="card"><h3>เคสส่งรักษาแยกตามโรงพยาบาล Partner</h3><p class="muted small">คำถาม: โรงพยาบาลใดรับเคสมาก และเป็นเคสฉุกเฉินเท่าไร</p><canvas id="ch-hospital"></canvas></div>
+      </div>
+    </section>
+
+    <!-- จัดการข้อมูล (CRUD) -->
+    <section id="page-data" class="page hidden">
+      <h2>จัดการข้อมูล (เพิ่ม / แก้ไข / ลบ)</h2>
+      <div class="toolbar">
+        <select id="crud-table"></select>
+        <input id="crud-search" type="search" placeholder="ค้นหาในตาราง...">
+        <button class="btn primary" id="crud-add">＋ เพิ่มข้อมูล</button>
+        <span id="crud-info" class="muted small"></span>
+      </div>
+      <div id="crud-table-wrap" class="table-wrap"></div>
+    </section>
+
+    <!-- Views -->
+    <section id="page-views" class="page hidden">
+      <h2>แสดงผลจาก View</h2>
+      <div class="toolbar">
+        <select id="view-select"></select>
+        <button class="btn" id="view-csv">⬇ ดาวน์โหลด CSV</button>
+        <span id="view-info" class="muted small"></span>
+      </div>
+      <p id="view-desc" class="muted"></p>
+      <div id="view-table-wrap" class="table-wrap"></div>
+    </section>
+
+    <!-- จัดการผู้ใช้ (เฉพาะ admin) -->
+    <section id="page-admin" class="page hidden">
+      <h2>จัดการผู้ใช้ (Admin)</h2>
+      <p class="muted small">เปลี่ยน role: <b>customer</b> = ลูกค้า · <b>staff</b> = พนักงาน (จัดการข้อมูลได้) · <b>admin</b> = ผู้ดูแลระบบ · ต้องมี admin อย่างน้อย 1 คนเสมอ</p>
+      <div id="admin-table-wrap" class="table-wrap"></div>
+    </section>
+
+    <!-- ตั้งค่า (เฉพาะ admin) -->
+    <section id="page-settings" class="page hidden">
+      <h2>ตั้งค่าระบบ</h2>
+      <div class="grid2">
+        <div class="card">
+          <h3>การเชื่อมต่อ Supabase</h3>
+          <p class="small muted">Project URL</p><p><code id="set-url"></code></p>
+          <p class="small muted">Publishable key</p><p><code id="set-key"></code></p>
+          <p class="small muted" id="set-source"></p>
+          <div class="row"><button class="btn primary" id="set-download">⬇ ดาวน์โหลด config.js</button><button class="btn danger" id="set-change">เปลี่ยนโปรเจกต์</button></div>
+        </div>
+        <div class="card">
+          <h3>อีเมลผู้ดูแลระบบ (admin_emails)</h3>
+          <p class="small muted">อีเมลในรายการนี้เท่านั้นที่ได้เป็น Admin เมื่อยืนยันอีเมลแล้ว และควรตรงกับ <code>ADMIN_EMAILS</code> ใน config.js</p>
+          <form id="ae-form" class="row"><input type="email" id="ae-input" required placeholder="อีเมลผู้ดูแลคนใหม่" style="flex:1"><button class="btn primary" type="submit">เพิ่ม</button></form>
+          <div id="ae-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chat -->
+    <section id="page-chat" class="page hidden">
+      <h2>Chat ถามข้อมูลด้วยภาษาธรรมชาติ</h2>
+      <p class="muted small">คำตอบมาจากฐานข้อมูลจริงผ่าน Tool ที่กำหนดไว้ (อ่านอย่างเดียว) และแสดงหลักฐานทุกครั้ง</p>
+      <div id="chips" class="chips"></div>
+      <div id="chat-box" class="chat-box"></div>
+      <form id="chat-form" class="chat-form">
+        <input id="chat-input" type="text" maxlength="500" placeholder="พิมพ์คำถาม เช่น ลูกค้าคนไหนใช้จ่ายมากที่สุด" autocomplete="off">
+        <button class="btn primary" id="chat-send" type="submit">ส่ง</button>
+      </form>
+    </section>
+  </main>
+</div>
+
+<!-- Modal ฟอร์มเพิ่ม/แก้ไข -->
+<dialog id="modal">
+  <form id="modal-form" method="dialog">
+    <h3 id="modal-title"></h3>
+    <div id="modal-fields"></div>
+    <div class="modal-actions">
+      <button type="button" class="btn" id="modal-cancel">ยกเลิก</button>
+      <button type="submit" class="btn primary" id="modal-save">บันทึก</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="js/config.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/connect.js"></script>
+<script src="js/crud.js"></script>
+<script src="js/views.js"></script>
+<script src="js/dashboard.js"></script>
+<script src="js/chat.js"></script>
+<script src="js/admin.js"></script>
+<script src="js/settings.js"></script>
+<script src="js/admin-app.js"></script>
+</body>
+</html>
