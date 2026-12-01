@@ -14,12 +14,38 @@ const Bookings = (() => {
     const wrap = $("#bookings-wrap");
     wrap.innerHTML = '<div class="empty">กำลังโหลด...</div>';
     asking = null;
+    // care_logs / medical_records ไม่กรองเจ้าของในหน้าเว็บ — RLS (carelogs_owner_select, medical_owner_select)
+    // ส่งมาเฉพาะของการจองที่เป็นของผู้ใช้คนนี้ · ชื่อพนักงานไม่แสดง เพราะลูกค้าไม่มีสิทธิ์อ่าน staffs
     const { data: d, error } = await sb.from("bookings")
-      .select("booking_id, start_date, end_date, status, checked_in_at, checked_out_at, pets(name, type), rooms(room_number, room_type, price_per_night)")
+      .select(`booking_id, start_date, end_date, status, checked_in_at, checked_out_at,
+        pets(name, type), rooms(room_number, room_type, price_per_night),
+        care_logs(log_id, log_date, note),
+        medical_records(record_id, record_date, doctor_name, diagnosis, is_emergency, treatment_cost, vet_hospitals(hospital_name, phone))`)
       .order("start_date", { ascending: false });
     if (error) { wrap.innerHTML = ""; return toast(errMsg(error), "error"); }
     data = d;
     render();
+  }
+
+  // บันทึกการดูแล + การส่งรักษา เรียงตามเวลาเป็นเส้นเดียว
+  function journal(b) {
+    const items = [
+      ...(b.care_logs || []).map((c) => ({ t: c.log_date, html: `<p>${esc(c.note || "(ไม่มีรายละเอียด)")}</p>`, cls: "" })),
+      ...(b.medical_records || []).map((m) => {
+        const h = m.vet_hospitals || {};
+        const who = [h.hospital_name, m.doctor_name].filter(Boolean).map(esc).join(" · ");
+        return { t: m.record_date, cls: m.is_emergency ? "med emg" : "med", html: `
+          <p><b>${m.is_emergency ? "ส่งรักษาแบบฉุกเฉิน" : "ส่งตรวจรักษา"}</b>${who ? ` · ${who}` : ""}</p>
+          ${m.diagnosis ? `<p>วินิจฉัย: ${esc(m.diagnosis)}</p>` : ""}
+          <p class="muted">ค่ารักษา ${THB(m.treatment_cost)} บาท${h.phone ? ` · โทร ${esc(h.phone)}` : ""}</p>` };
+      }),
+    ].sort((a, b) => new Date(a.t) - new Date(b.t));
+    if (!items.length) return "";
+    const meds = (b.medical_records || []).length;
+    return `<details class="jr"${b.status === "checked_in" || meds ? " open" : ""}>
+      <summary>บันทึกการดูแลและการรักษา <span class="muted">(${items.length})</span></summary>
+      <ol>${items.map((x) => `<li class="${x.cls}"><time>${esc(fmtT(x.t))}</time><div>${x.html}</div></li>`).join("")}</ol>
+    </details>`;
   }
 
   function card(b) {
@@ -36,11 +62,12 @@ const Bookings = (() => {
     return `<article class="bk panel s-${esc(b.status)}">
       <div class="bk-pet">${Art.pet(b.pets?.type)}</div>
       <div class="bk-main">
-        <div class="bk-title"><h3>ห้อง ${esc(b.rooms?.room_number ?? "")} <span class="muted">· ${esc(b.rooms?.room_type ?? "")}</span></h3><span class="st st-${esc(b.status)}">${esc(STATUS[b.status] || b.status)}</span></div>
+        <div class="bk-title"><h3>ห้อง ${esc(b.rooms?.room_number ?? "")} <span class="muted">· ${esc(b.rooms?.room_type ?? "")}</span></h3><span class="st st-${esc(b.status)}">${esc(STATUS[b.status] || b.status)}</span>${(b.medical_records || []).length ? '<span class="st st-med">มีการส่งรักษา</span>' : ""}</div>
         <p class="muted">${esc(b.pets?.name ?? "")} · ${fmtD(b.start_date)} – ${fmtD(b.end_date)} · ${n} คืน</p>
         ${progress}
       </div>
       <div class="bk-side"><span class="note">เลขที่ ${b.booking_id}</span><b>${THB(total)} ฿</b>${action}</div>
+      ${journal(b)}
     </article>`;
   }
 
