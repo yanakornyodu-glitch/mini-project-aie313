@@ -172,7 +172,8 @@ input:focus, select:focus { border-color: var(--ink); outline: none; }
 
 /* บันทึกการดูแลและการรักษา (care_logs + medical_records) */
 .jr { grid-column: 1 / -1; border-top: 1.5px dashed var(--line); padding-top: 10px; }
-.jr summary { cursor: pointer; font-family: var(--fh); font-weight: 600; font-size: 15px; width: fit-content; }
+.jr summary, .jr-h { cursor: pointer; font-family: var(--fh); font-weight: 600; font-size: 15px; width: fit-content; }
+.jr-h { cursor: default; margin-bottom: 2px; }
 .jr ol { list-style: none; margin: 10px 0 0; padding: 0 0 0 4px; }
 .jr li { position: relative; display: grid; grid-template-columns: 118px minmax(0, 1fr); gap: 12px; padding: 0 0 10px 18px; font-size: 14px; }
 .jr li::before { content: ""; position: absolute; left: 3px; top: 7px; width: 9px; height: 9px; border-radius: 50%; background: var(--line); }

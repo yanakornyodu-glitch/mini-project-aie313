@@ -40,7 +40,12 @@ const Bookings = (() => {
           <p class="muted">ค่ารักษา ${THB(m.treatment_cost)} บาท${h.phone ? ` · โทร ${esc(h.phone)}` : ""}</p>` };
       }),
     ].sort((a, b) => new Date(a.t) - new Date(b.t));
-    if (!items.length) return "";
+    if (!items.length) {
+      // เข้าพักแล้วแต่ยังไม่มีบันทึก: แสดงหัวข้อไว้ให้รู้ว่ามีส่วนนี้ (ก่อนเช็กอิน/ยกเลิก ไม่แสดง)
+      if (!["checked_in", "checked_out"].includes(b.status)) return "";
+      return `<div class="jr"><p class="jr-h">บันทึกการดูแลและการรักษา</p>
+        <p class="note">ยังไม่มีบันทึก — พนักงานจะบันทึกการดูแลรายวัน และถ้ามีการส่งโรงพยาบาลจะแสดงที่นี่</p></div>`;
+    }
     const meds = (b.medical_records || []).length;
     return `<details class="jr"${b.status === "checked_in" || meds ? " open" : ""}>
       <summary>บันทึกการดูแลและการรักษา <span class="muted">(${items.length})</span></summary>
