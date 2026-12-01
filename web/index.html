@@ -20,13 +20,123 @@
     <h2>ระบบจองออนไลน์ยังไม่เปิดให้บริการ</h2>
     <p>กรุณาติดต่อร้านโดยตรง</p>
     <p class="note">สำหรับผู้ดูแลระบบ: เข้า <a href="admin.html">หน้าหลังบ้าน</a> เพื่อเชื่อมต่อ Supabase</p>
+    <button class="btn" id="off-home">← กลับหน้าแรก</button>
   </div>
 </main>
+
+<!-- หน้าแรก (เปิดดูได้โดยไม่ต้องเข้าสู่ระบบ) — ข้อมูลห้องเป็นค่าตั้งต้นใน home.js เพราะผู้ที่ยังไม่ login อ่านตาราง rooms ไม่ได้ (RLS) -->
+<div id="home-view" class="home hidden">
+  <header class="topbar">
+    <button class="logo logo-btn" data-act="top"><svg viewBox="0 0 32 32" aria-hidden="true"><ellipse cx="16" cy="21.5" rx="7" ry="6"/><circle cx="7.5" cy="13" r="3"/><circle cx="12.5" cy="7.5" r="3"/><circle cx="19.5" cy="7.5" r="3"/><circle cx="24.5" cy="13" r="3"/></svg><span>PawHouse &amp; Stay</span></button>
+    <nav class="hm-nav">
+      <button data-scroll="hm-rooms">ห้องพัก</button>
+      <button data-scroll="hm-services">บริการ</button>
+      <button data-scroll="hm-steps">วิธีจอง</button>
+      <button data-scroll="hm-about">เกี่ยวกับเรา</button>
+    </nav>
+    <div class="userbox" id="hm-guest">
+      <button class="btn small" data-act="login">เข้าสู่ระบบ</button>
+      <button class="btn small primary" data-act="book">จองห้องพัก</button>
+    </div>
+    <div class="userbox hidden" id="hm-member">
+      <span class="av" id="hm-av"></span><span id="hm-name"></span>
+      <button class="btn small primary" data-act="app">ไปที่ระบบจอง</button>
+    </div>
+  </header>
+
+  <section class="hm-hero">
+    <div class="hm-hero-in">
+      <div class="hm-copy">
+        <p class="eyebrow">โรงแรมสัตว์เลี้ยง · ร้านอุปกรณ์ · โรงพยาบาลสัตว์ Partner</p>
+        <h1>ฝากน้องไว้กับเรา<br>เลือกห้องว่างได้เองจากแปลน</h1>
+        <p class="lead">ห้องพักแยกตามชนิดสัตว์ ทั้งสุนัข แมว และสัตว์เลี้ยงตัวเล็ก ดูห้องว่างตามวันที่ได้ทันที จองออนไลน์ได้ตลอดเวลา และติดตามบันทึกการดูแลของน้องได้ระหว่างเข้าพัก</p>
+        <div class="row">
+          <button class="btn big yellow" data-act="book">จองห้องพัก</button>
+          <button class="btn big ghost-w" data-scroll="hm-rooms">ดูห้องพักทั้งหมด</button>
+        </div>
+        <dl class="hm-stats" id="hm-stats"></dl>
+      </div>
+      <div class="hm-collage" id="hm-collage"></div>
+    </div>
+  </section>
+
+  <section class="hm-sec" id="hm-rooms">
+    <div class="hm-head">
+      <p class="eyebrow dark">ห้องพัก</p>
+      <h2>ห้องพัก 4 แบบ ตามขนาดและนิสัยของน้อง</h2>
+      <p class="note" id="hm-rooms-note">ราคาต่อคืน ยืนยันราคาและห้องว่างจริงอีกครั้งตอนเลือกวันที่บนแปลน</p>
+    </div>
+    <div class="hm-rooms" id="hm-room-list"></div>
+  </section>
+
+  <section class="hm-sec tint" id="hm-services">
+    <div class="hm-head">
+      <p class="eyebrow dark">บริการ</p>
+      <h2>ครบในที่เดียว ตั้งแต่ฝากเลี้ยงจนถึงพาไปหาหมอ</h2>
+    </div>
+    <div class="hm-svc">
+      <article><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="5" y="9" width="30" height="24" rx="2"/><path d="M5 21h30M20 9v24"/></svg>
+        <h3>ห้องพักแยกตามชนิดสัตว์</h3><p>ปีกสุนัข ปีกแมว และปีกสัตว์เล็กแยกกัน น้องไม่เครียดจากเสียงและกลิ่นของสัตว์ต่างชนิด</p></article>
+      <article><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="8" y="5" width="24" height="30" rx="2"/><path d="M13 13h14M13 19h14M13 25h9"/></svg>
+        <h3>บันทึกการดูแลทุกวัน</h3><p>พนักงานบันทึกการกิน การเล่น และอาการของน้อง เจ้าของเปิดดูได้เองในหน้า “การจองของฉัน”</p></article>
+      <article><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 34s-13-7.5-13-17a7 7 0 0 1 13-3.6A7 7 0 0 1 33 17c0 9.5-13 17-13 17z"/><path d="M20 16v9M15.5 20.5h9"/></svg>
+        <h3>โรงพยาบาลสัตว์ Partner</h3><p>ถ้าน้องไม่สบาย เราส่งต่อโรงพยาบาลในเครือข่าย 8 แห่ง และแจ้งผลการรักษาให้เจ้าของเห็นในระบบ</p></article>
+      <article><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M7 12h26l-2.5 17a3 3 0 0 1-3 2.5h-15a3 3 0 0 1-3-2.5z"/><path d="M14 12a6 6 0 0 1 12 0"/></svg>
+        <h3>ร้านอุปกรณ์สัตว์เลี้ยง</h3><p>อาหาร ขนม ของเล่น ที่นอน และของใช้ เลือกซื้อเพิ่มให้น้องระหว่างเข้าพักได้</p></article>
+    </div>
+  </section>
+
+  <section class="hm-sec" id="hm-steps">
+    <div class="hm-head">
+      <p class="eyebrow dark">วิธีจอง</p>
+      <h2>จองห้องได้ใน 4 ขั้นตอน</h2>
+    </div>
+    <ol class="hm-steps">
+      <li><b>สมัครสมาชิก</b><span>กรอกชื่อ อีเมล รหัสผ่าน แล้วกดยืนยันในอีเมล</span></li>
+      <li><b>เพิ่มสัตว์เลี้ยง</b><span>ใส่ชื่อ ชนิด สายพันธุ์ และอายุ มีได้สูงสุด 10 ตัว</span></li>
+      <li><b>เลือกห้องบนแปลน</b><span>เลือกวันที่ แล้วแตะห้องที่ว่าง ระบบกันการจองซ้อนให้</span></li>
+      <li><b>รอพนักงานยืนยัน</b><span>ยกเลิกเองได้ก่อนวันเช็กอิน ไม่มีค่าใช้จ่าย</span></li>
+    </ol>
+  </section>
+
+  <section class="hm-sec tint" id="hm-about">
+    <div class="hm-about">
+      <div>
+        <p class="eyebrow dark">เกี่ยวกับเรา</p>
+        <h2>บ้านหลังที่สองของน้อง ในวันที่คุณไม่อยู่</h2>
+        <p>PawHouse &amp; Stay เริ่มจากคำถามง่าย ๆ ของคนเลี้ยงสัตว์ว่า “ถ้าต้องไปต่างจังหวัด จะฝากน้องไว้ที่ไหนให้สบายใจ” เราจึงรวมห้องพัก ร้านอุปกรณ์ และเครือข่ายโรงพยาบาลสัตว์ไว้ในที่เดียว</p>
+        <p>สิ่งที่เราให้ความสำคัญคือความโปร่งใส เจ้าของเห็นว่าห้องไหนว่างจริง น้องอยู่ห้องอะไร วันนี้กินข้าวหรือยัง และถ้าต้องไปหาหมอ ก็เห็นผลการรักษาในระบบทันที</p>
+      </div>
+      <aside class="panel hm-proj">
+        <h3>เกี่ยวกับโปรเจกต์นี้</h3>
+        <p>เว็บไซต์นี้เป็น Mini Project วิชา <b>AIE313 Database System</b> ร้านและข้อมูลทั้งหมดเป็นข้อมูลสมมติเพื่อการศึกษา</p>
+        <ul>
+          <li>ฐานข้อมูล PostgreSQL บน Supabase 13 ตาราง พร้อม View สำหรับวิเคราะห์</li>
+          <li>สิทธิ์ข้อมูลคุมด้วย Row Level Security ลูกค้าเห็นเฉพาะข้อมูลของตัวเอง</li>
+          <li>กันการจองห้องซ้อนด้วย Exclusion Constraint ในฐานข้อมูล</li>
+          <li>ผู้ดูแลถามข้อมูลร้านเป็นภาษาไทยผ่าน Chat ที่เรียก LLM แบบ Function Calling</li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <section class="hm-cta">
+    <div><h2>พร้อมฝากน้องแล้วหรือยัง</h2><p>สมัครสมาชิกฟรี แล้วเลือกห้องที่ว่างได้ทันที</p></div>
+    <div class="row"><button class="btn big yellow" data-act="register">สมัครสมาชิก</button><button class="btn big ghost-w" data-act="login">เข้าสู่ระบบ</button></div>
+  </section>
+  <footer class="hm-foot">
+    <span class="logo"><svg viewBox="0 0 32 32" aria-hidden="true"><ellipse cx="16" cy="21.5" rx="7" ry="6"/><circle cx="7.5" cy="13" r="3"/><circle cx="12.5" cy="7.5" r="3"/><circle cx="19.5" cy="7.5" r="3"/><circle cx="24.5" cy="13" r="3"/></svg><span>PawHouse &amp; Stay</span></span>
+    <span class="note">Mini Project · AIE313 Database System · ข้อมูลสมมติเพื่อการศึกษา</span>
+  </footer>
+</div>
 
 <!-- ยังไม่ได้เข้าสู่ระบบ -->
 <main id="auth-view" class="auth-layout hidden">
   <section class="auth-hero">
-    <div class="logo"><svg viewBox="0 0 32 32" aria-hidden="true"><ellipse cx="16" cy="21.5" rx="7" ry="6"/><circle cx="7.5" cy="13" r="3"/><circle cx="12.5" cy="7.5" r="3"/><circle cx="19.5" cy="7.5" r="3"/><circle cx="24.5" cy="13" r="3"/></svg><span>PawHouse &amp; Stay</span></div>
+    <div class="hero-top">
+      <div class="logo"><svg viewBox="0 0 32 32" aria-hidden="true"><ellipse cx="16" cy="21.5" rx="7" ry="6"/><circle cx="7.5" cy="13" r="3"/><circle cx="12.5" cy="7.5" r="3"/><circle cx="19.5" cy="7.5" r="3"/><circle cx="24.5" cy="13" r="3"/></svg><span>PawHouse &amp; Stay</span></div>
+      <button class="btn small ghost-w" id="auth-home">← กลับหน้าแรก</button>
+    </div>
     <!-- แปลนตกแต่ง: แถวบน = ห้องสุนัข แถวล่าง = ห้องแมว (ลายแรเงา = ไม่ว่าง, เหลือง = ห้องที่เลือก) -->
     <svg class="hero-plan" viewBox="0 0 400 220" aria-hidden="true">
       <defs><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="#fff" stroke-width="1.6" opacity=".7"/></pattern></defs>
@@ -107,8 +217,9 @@
 <!-- แอปลูกค้า -->
 <div id="app-view" class="hidden">
   <header class="topbar">
-    <div class="logo"><svg viewBox="0 0 32 32" aria-hidden="true"><ellipse cx="16" cy="21.5" rx="7" ry="6"/><circle cx="7.5" cy="13" r="3"/><circle cx="12.5" cy="7.5" r="3"/><circle cx="19.5" cy="7.5" r="3"/><circle cx="24.5" cy="13" r="3"/></svg><span>PawHouse &amp; Stay</span></div>
+    <button class="logo logo-btn" id="app-logo" title="หน้าแรก"><svg viewBox="0 0 32 32" aria-hidden="true"><ellipse cx="16" cy="21.5" rx="7" ry="6"/><circle cx="7.5" cy="13" r="3"/><circle cx="12.5" cy="7.5" r="3"/><circle cx="19.5" cy="7.5" r="3"/><circle cx="24.5" cy="13" r="3"/></svg><span>PawHouse &amp; Stay</span></button>
     <nav id="nav">
+      <button data-page="home">หน้าแรก</button>
       <button data-page="rooms" class="active">ห้องพักและการจอง</button>
       <button data-page="bookings">การจองของฉัน</button>
       <button data-page="pets">สัตว์เลี้ยงของฉัน</button>
@@ -201,6 +312,7 @@
 <script src="js/customer/pets.js"></script>
 <script src="js/customer/rooms.js"></script>
 <script src="js/customer/bookings.js"></script>
+<script src="js/customer/home.js"></script>
 <script src="js/customer/app.js"></script>
 </body>
 </html>

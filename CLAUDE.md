@@ -8,11 +8,11 @@ Stack: Supabase (PostgreSQL 15+, Auth, RLS, Edge Function) · HTML/CSS/JavaScrip
 
 ## โครงสร้าง
 ```
-web/index.html            หน้าเข้าสู่ระบบเดียวของทุกคน + หน้าลูกค้า: สัตว์เลี้ยง, ดูสถานะห้อง, จองห้อง, การจองของฉัน (role admin -> ส่งไป admin.html)
+web/index.html            หน้าแรก (Home, ไม่ต้อง login) + หน้าเข้าสู่ระบบเดียวของทุกคน + หน้าลูกค้า: สัตว์เลี้ยง, ดูสถานะห้อง, จองห้อง, การจองของฉัน (role admin -> ส่งไป admin.html)
 web/admin.html            หน้าหลังบ้าน (ไม่มี login ของตัวเอง ไม่มี session -> กลับ index.html): Dashboard/CRUD/Views/ผู้ใช้/ตั้งค่า/Chat
 web/js/config.js          ADMIN_EMAILS, SUPABASE_URL, SUPABASE_KEY (Publishable เท่านั้น)
 web/js/{utils,connect,auth-ui,art}.js   ใช้ร่วมสองหน้า (art = ภาพ SVG สัตว์เลี้ยง/ห้อง)
-web/js/customer/*.js      app, rooms, bookings, pets (หน้าลูกค้า)
+web/js/customer/*.js      app, home, rooms, bookings, pets (หน้าลูกค้า; home ใช้ข้อมูลห้องตั้งต้นเพราะ anon อ่าน rooms ไม่ได้)
 web/js/{admin-app,settings,admin,crud,views,dashboard,chat}.js   หน้าหลังบ้าน
 web/css/customer.css      หน้าลูกค้า   web/css/style.css   หน้าหลังบ้าน
 supabase/functions/chat/index.ts   Edge Function (Deno) — Gemini function calling

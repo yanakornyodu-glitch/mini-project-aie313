@@ -4,6 +4,9 @@
 //   fk  : เลือกค่าจากตารางอื่น (lookup) แสดงเป็นชื่อแทน id
 //   cust: สิทธิ์ของ role customer ใน UI  'full' | 'insert' | 'none'  (สิทธิ์จริงคุมด้วย RLS ในฐานข้อมูล)
 const Crud = (() => {
+  const BK_STATUS = { pending: "รอยืนยัน", confirmed: "ยืนยันแล้ว", checked_in: "กำลังพัก", checked_out: "เช็กเอาต์แล้ว", cancelled: "ยกเลิก" };
+  const thD = (iso, year) => new Date(iso + "T00:00:00").toLocaleDateString("th-TH", year ? { day: "numeric", month: "short", year: "2-digit" } : { day: "numeric", month: "short" });
+  const shortRange = (s, e) => `${thD(s)} – ${thD(e, true)}`;
   const TABLES = {
     pets: { label: "สัตว์เลี้ยง", pk: "pet_id", cust: "full", fields: [
       { name: "customer_id", label: "เจ้าของ", type: "fk", lookup: "customers", required: true },
@@ -77,8 +80,12 @@ const Crud = (() => {
       .data?.map((r) => ({ value: r.pet_id, label: `${r.pet_id} · ${r.name} (${r.type})` })) ?? [],
     rooms: async () => (await sb.from("rooms").select("room_id, room_number, room_type").order("room_number"))
       .data?.map((r) => ({ value: r.room_id, label: `${r.room_number} · ${r.room_type}` })) ?? [],
-    bookings: async () => (await sb.from("bookings").select("booking_id, start_date, end_date").order("booking_id"))
-      .data?.map((r) => ({ value: r.booking_id, label: `#${r.booking_id} · ${r.start_date} → ${r.end_date}` })) ?? [],
+    // ล่าสุดอยู่บนสุด + บอกชื่อสัตว์/ห้อง/สถานะ จะได้เลือกการจองที่ถูกตัว (เช่น ตอนบันทึกการส่งรักษา)
+    bookings: async () => (await sb.from("bookings")
+      .select("booking_id, start_date, end_date, status, pets(name), rooms(room_number)")
+      .order("booking_id", { ascending: false }))
+      .data?.map((r) => ({ value: r.booking_id,
+        label: `#${r.booking_id} · ${r.pets?.name ?? "-"} · ห้อง ${r.rooms?.room_number ?? "-"} · ${shortRange(r.start_date, r.end_date)} · ${BK_STATUS[r.status] ?? r.status}` })) ?? [],
     vet_hospitals: async () => (await sb.from("vet_hospitals").select("hospital_id, hospital_name").order("hospital_id"))
       .data?.map((r) => ({ value: r.hospital_id, label: r.hospital_name })) ?? [],
     staffs: async () => (await sb.from("staffs").select("staff_id, users(full_name)").order("staff_id"))
