@@ -168,6 +168,9 @@ input:focus, select:focus { border-color: var(--ink); outline: none; }
 .pl button svg { width: 36px; height: 36px; flex: none; }
 .pl button small { display: block; color: var(--mute); font-size: 12px; line-height: 1.3; }
 .pl button.on { border-color: var(--ink); background: var(--yellow); }
+.pl .pl-add { border-style: dashed; color: var(--blue); justify-content: center; font-weight: 500; min-height: 42px; padding: 5px 10px; }
+.pl .pl-add span { font-family: var(--fh); font-size: 20px; line-height: 1; }
+.pl .pl-add:hover { border-color: var(--blue); background: var(--tint); }
 .dates label { margin-bottom: 8px; }
 .sum-line { font-size: 13.5px; line-height: 1.55; }
 .sum-line b { font-family: var(--fh); font-size: 18px; }

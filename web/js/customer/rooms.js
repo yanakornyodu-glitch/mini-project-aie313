@@ -28,11 +28,13 @@ const Rooms = (() => {
   function refreshPets() {
     const pets = Pets.all();
     if (!pets.some((p) => p.pet_id === petId)) petId = pets[0]?.pet_id ?? null;
-    $("#pet-list").innerHTML = pets.length
+    // ปุ่มเพิ่มสัตว์เลี้ยงในหน้านี้เลย (ใช้ฟอร์มเดียวกับหน้า "สัตว์เลี้ยงของฉัน") แล้วเลือกตัวใหม่ให้อัตโนมัติ
+    const add = pets.length < Pets.MAX ? '<button type="button" class="pl-add" id="pl-add"><span>+</span>เพิ่มสัตว์เลี้ยง</button>' : "";
+    $("#pet-list").innerHTML = (pets.length
       ? pets.map((p) => `<button type="button" data-pet="${p.pet_id}" class="${p.pet_id === petId ? "on" : ""}" aria-pressed="${p.pet_id === petId}">${Art.pet(p.type)}<span>${esc(p.name)}<small>${esc(Pets.typeTh(p.type))} · ห้อง${GROUP_TH[groupOf(p.type)]}</small></span></button>`).join("")
-      : '<p class="note">ยังไม่มีสัตว์เลี้ยง <a href="#" class="link" id="go-pets">เพิ่มสัตว์เลี้ยง</a> ก่อนจึงจะจองได้</p>';
+      : '<p class="note">ยังไม่มีสัตว์เลี้ยง เพิ่มน้องก่อนจึงจะจองได้</p>') + add;
     $$("#pet-list [data-pet]").forEach((b) => b.addEventListener("click", () => selectPet(Number(b.dataset.pet))));
-    $("#go-pets")?.addEventListener("click", (e) => { e.preventDefault(); goto("pets"); });
+    $("#pl-add")?.addEventListener("click", () => Pets.openForm(null, (id) => selectPet(id)));
   }
 
   // เรียกจากหน้า "สัตว์เลี้ยงของฉัน" (ปุ่มจองห้องให้ตัวนี้) หรือเมื่อกดเลือกสัตว์ทางซ้าย

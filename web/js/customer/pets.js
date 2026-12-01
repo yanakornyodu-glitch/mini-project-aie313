@@ -3,7 +3,7 @@
 const Pets = (() => {
   const TYPE_TH = { dog: "สุนัข", cat: "แมว", rabbit: "กระต่าย", bird: "นก", hamster: "แฮมสเตอร์", other: "อื่น ๆ" };
   const MAX = 10;   // ตรงกับ trigger pets_limit ในฐานข้อมูล
-  let list = [], editing = null;
+  let list = [], editing = null, afterSave = null;
 
   async function load() {
     const { data, error } = await sb.from("pets").select("pet_id, name, type, breed, age").order("pet_id");
@@ -30,8 +30,10 @@ const Pets = (() => {
     $("[data-new]", wrap)?.addEventListener("click", () => openForm());
   }
 
-  function openForm(p = null) {
-    editing = p;
+  // after(pet_id) เรียกหลังบันทึกสำเร็จ — ใช้ตอนเพิ่มสัตว์จากหน้าห้องพักแล้วเลือกตัวใหม่ให้ทันที
+  function openForm(p = null, after = null) {
+    if (!p && list.length >= MAX) return toast(`มีสัตว์เลี้ยงครบ ${MAX} ตัวแล้ว ลบตัวที่ไม่ใช้ก่อนจึงเพิ่มใหม่ได้`, "error", 6000);
+    editing = p; afterSave = after;
     const f = $("#pet-form");
     $("#pet-title").textContent = p ? "แก้ไขสัตว์เลี้ยง" : "เพิ่มสัตว์เลี้ยง";
     f.name.value = p?.name || ""; f.type.value = p?.type || "dog"; f.breed.value = p?.breed || ""; f.age.value = p?.age ?? "";
@@ -53,12 +55,15 @@ const Pets = (() => {
       e.preventDefault();
       const f = e.target;
       const row = { name: f.name.value.trim(), type: f.type.value, breed: f.breed.value.trim() || null, age: f.age.value === "" ? null : Number(f.age.value) };
-      const q = editing ? sb.from("pets").update(row).eq("pet_id", editing.pet_id) : sb.from("pets").insert({ ...row, customer_id: state.customerId });
-      const { error } = await q;
+      const q = editing ? sb.from("pets").update(row).eq("pet_id", editing.pet_id).select("pet_id")
+                        : sb.from("pets").insert({ ...row, customer_id: state.customerId }).select("pet_id");
+      const { data, error } = await q;
       if (error) return toast(error.code === "23505" ? "คุณมีสัตว์เลี้ยงชื่อนี้อยู่แล้ว กรุณาใช้ชื่ออื่น" : /ไม่เกิน 10/.test(error.message) ? error.message : errMsg(error), "error", 6000);
-      $("#pet-dialog").close(); toast("บันทึกแล้ว", "success");
+      $("#pet-dialog").close(); toast(editing ? "บันทึกแล้ว" : `เพิ่ม ${row.name} แล้ว`, "success");
       await load(); render(); Rooms.refreshPets();
+      const cb = afterSave; afterSave = null;
+      if (cb && data?.[0]) cb(data[0].pet_id);
     });
   }
-  return { init, load, render, all, typeTh };
+  return { init, load, render, all, typeTh, openForm, MAX };
 })();
