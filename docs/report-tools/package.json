@@ -1,0 +1,12 @@
+{
+  "name": "pawhouse-report-tools",
+  "private": true,
+  "description": "รัน SQL 01-05 + analysis_queries.sql บน Postgres ในเครื่อง (PGlite) เพื่อเก็บผลลัพธ์จริงไปใช้ในรายงาน — ไม่ใช่ส่วนของเว็บ",
+  "type": "module",
+  "scripts": {
+    "sql": "node run_sql.mjs ../../sql ./out"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "0.2.17"
+  }
+}

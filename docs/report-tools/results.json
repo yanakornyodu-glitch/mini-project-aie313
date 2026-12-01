@@ -1,0 +1,3022 @@
+{
+  "counts": {
+    "admin_emails": 0,
+    "bookings": 170,
+    "care_logs": 230,
+    "chat_logs": 10,
+    "customers": 32,
+    "medical_records": 70,
+    "order_items": 459,
+    "orders": 180,
+    "pets": 62,
+    "products": 43,
+    "rooms": 30,
+    "staffs": 5,
+    "users": 37,
+    "vet_hospitals": 8
+  },
+  "views": {
+    "v_booking_detail": {
+      "count": 170,
+      "cols": [
+        "booking_id",
+        "customer_name",
+        "pet_name",
+        "pet_type",
+        "room_number",
+        "room_type",
+        "start_date",
+        "end_date",
+        "nights",
+        "price_per_night",
+        "room_cost",
+        "status"
+      ],
+      "sample": [
+        {
+          "booking_id": 5,
+          "customer_name": "ลลิตา บุญมา",
+          "pet_name": "โก๋",
+          "pet_type": "dog",
+          "room_number": "S01",
+          "room_type": "Standard Dog",
+          "start_date": "2025-01-27T00:00:00.000Z",
+          "end_date": "2025-01-30T00:00:00.000Z",
+          "nights": 3,
+          "price_per_night": "300.00",
+          "room_cost": "900.00",
+          "status": "checked_out"
+        },
+        {
+          "booking_id": 30,
+          "customer_name": "วรรณา รักษา",
+          "pet_name": "บัตเตอร์",
+          "pet_type": "dog",
+          "room_number": "S01",
+          "room_type": "Standard Dog",
+          "start_date": "2025-06-01T00:00:00.000Z",
+          "end_date": "2025-06-11T00:00:00.000Z",
+          "nights": 10,
+          "price_per_night": "300.00",
+          "room_cost": "3000.00",
+          "status": "checked_out"
+        },
+        {
+          "booking_id": 163,
+          "customer_name": "พงศกร คงเจริญ",
+          "pet_name": "ข้าวปุ้น",
+          "pet_type": "dog",
+          "room_number": "S01",
+          "room_type": "Standard Dog",
+          "start_date": "2026-11-22T00:00:00.000Z",
+          "end_date": "2026-11-24T00:00:00.000Z",
+          "nights": 2,
+          "price_per_night": "300.00",
+          "room_cost": "600.00",
+          "status": "confirmed"
+        },
+        {
+          "booking_id": 169,
+          "customer_name": "นภา ศรีสุข",
+          "pet_name": "แบมบู",
+          "pet_type": "dog",
+          "room_number": "S01",
+          "room_type": "Standard Dog",
+          "start_date": "2026-12-08T00:00:00.000Z",
+          "end_date": "2026-12-14T00:00:00.000Z",
+          "nights": 6,
+          "price_per_night": "300.00",
+          "room_cost": "1800.00",
+          "status": "pending"
+        },
+        {
+          "booking_id": 36,
+          "customer_name": "ศิริพร เจริญผล",
+          "pet_name": "ข้าวปุ้น",
+          "pet_type": "dog",
+          "room_number": "S02",
+          "room_type": "Standard Dog",
+          "start_date": "2025-06-16T00:00:00.000Z",
+          "end_date": "2025-06-21T00:00:00.000Z",
+          "nights": 5,
+          "price_per_night": "300.00",
+          "room_cost": "1500.00",
+          "status": "checked_out"
+        },
+        {
+          "booking_id": 76,
+          "customer_name": "รัตนา แก้วมณี",
+          "pet_name": "โมจิ",
+          "pet_type": "dog",
+          "room_number": "S02",
+          "room_type": "Standard Dog",
+          "start_date": "2026-01-03T00:00:00.000Z",
+          "end_date": "2026-01-10T00:00:00.000Z",
+          "nights": 7,
+          "price_per_night": "300.00",
+          "room_cost": "2100.00",
+          "status": "checked_out"
+        },
+        {
+          "booking_id": 92,
+          "customer_name": "เอกชัย มั่นคง",
+          "pet_name": "โก๋",
+          "pet_type": "dog",
+          "room_number": "S02",
+          "room_type": "Standard Dog",
+          "start_date": "2026-02-17T00:00:00.000Z",
+          "end_date": "2026-02-22T00:00:00.000Z",
+          "nights": 5,
+          "price_per_night": "300.00",
+          "room_cost": "1500.00",
+          "status": "checked_out"
+        },
+        {
+          "booking_id": 102,
+          "customer_name": "วรรณา รักษา",
+          "pet_name": "โมจิ",
+          "pet_type": "dog",
+          "room_number": "S02",
+          "room_type": "Standard Dog",
+          "start_date": "2026-04-12T00:00:00.000Z",
+          "end_date": "2026-04-18T00:00:00.000Z",
+          "nights": 6,
+          "price_per_night": "300.00",
+          "room_cost": "1800.00",
+          "status": "checked_out"
+        },
+        {
+          "booking_id": 107,
+          "customer_name": "รัตนา แก้วมณี",
+          "pet_name": "โมจิ",
+          "pet_type": "dog",
+          "room_number": "S02",
+          "room_type": "Standard Dog",
+          "start_date": "2026-04-19T00:00:00.000Z",
+          "end_date": "2026-04-24T00:00:00.000Z",
+          "nights": 5,
+          "price_per_night": "300.00",
+          "room_cost": "1500.00",
+          "status": "checked_out"
+        },
+        {
+          "booking_id": 118,
+          "customer_name": "รัตนา แก้วมณี",
+          "pet_name": "ข้าวปุ้น",
+          "pet_type": "dog",
+          "room_number": "S02",
+          "room_type": "Standard Dog",
+          "start_date": "2026-06-01T00:00:00.000Z",
+          "end_date": "2026-06-05T00:00:00.000Z",
+          "nights": 4,
+          "price_per_night": "300.00",
+          "room_cost": "1200.00",
+          "status": "checked_out"
+        },
+        {
+          "booking_id": 123,
+          "customer_name": "วรรณา รักษา",
+          "pet_name": "บัตเตอร์",
+          "pet_type": "dog",
+          "room_number": "S02",
+          "room_type": "Standard Dog",
+          "start_date": "2026-07-06T00:00:00.000Z",
+          "end_date": "2026-07-10T00:00:00.000Z",
+          "nights": 4,
+          "price_per_night": "300.00",
+          "room_cost": "1200.00",
+          "status": "checked_out"
+        },
+        {
+          "booking_id": 32,
+          "customer_name": "ชัยวัฒน์ สุขสม",
+          "pet_name": "ทองหยิบ",
+          "pet_type": "dog",
+          "room_number": "S03",
+          "room_type": "Standard Dog",
+          "start_date": "2025-06-13T00:00:00.000Z",
+          "end_date": "2025-06-18T00:00:00.000Z",
+          "nights": 5,
+          "price_per_night": "300.00",
+          "room_cost": "1500.00",
+          "status": "checked_out"
+        }
+      ]
+    },
+    "v_customer_spending": {
+      "count": 32,
+      "cols": [
+        "customer_id",
+        "customer_name",
+        "room_spent",
+        "shop_spent",
+        "medical_spent",
+        "total_spent"
+      ],
+      "sample": [
+        {
+          "customer_id": 1,
+          "customer_name": "สมชาย ใจดี",
+          "room_spent": "0",
+          "shop_spent": "3644.00",
+          "medical_spent": "0",
+          "total_spent": "3644.00"
+        },
+        {
+          "customer_id": 2,
+          "customer_name": "สมหญิง รักษา",
+          "room_spent": "3500.00",
+          "shop_spent": "3511.00",
+          "medical_spent": "0",
+          "total_spent": "7011.00"
+        },
+        {
+          "customer_id": 3,
+          "customer_name": "วิชัย สุขสม",
+          "room_spent": "14450.00",
+          "shop_spent": "20964.00",
+          "medical_spent": "8600.00",
+          "total_spent": "44014.00"
+        },
+        {
+          "customer_id": 4,
+          "customer_name": "สุดา แก้วมณี",
+          "room_spent": "15550.00",
+          "shop_spent": "14765.00",
+          "medical_spent": "15250.00",
+          "total_spent": "45565.00"
+        },
+        {
+          "customer_id": 5,
+          "customer_name": "ประเสริฐ ทองดี",
+          "room_spent": "1000.00",
+          "shop_spent": "6365.00",
+          "medical_spent": "1650.00",
+          "total_spent": "9015.00"
+        },
+        {
+          "customer_id": 6,
+          "customer_name": "มานี พรหมมา",
+          "room_spent": "9450.00",
+          "shop_spent": "14672.00",
+          "medical_spent": "1150.00",
+          "total_spent": "25272.00"
+        },
+        {
+          "customer_id": 7,
+          "customer_name": "ธนา ศรีสุข",
+          "room_spent": "2200.00",
+          "shop_spent": "13338.00",
+          "medical_spent": "0",
+          "total_spent": "15538.00"
+        },
+        {
+          "customer_id": 8,
+          "customer_name": "อรทัย มั่นคง",
+          "room_spent": "2750.00",
+          "shop_spent": "3099.00",
+          "medical_spent": "0",
+          "total_spent": "5849.00"
+        },
+        {
+          "customer_id": 9,
+          "customer_name": "กิตติ บุญมา",
+          "room_spent": "13950.00",
+          "shop_spent": "7332.00",
+          "medical_spent": "8150.00",
+          "total_spent": "29432.00"
+        },
+        {
+          "customer_id": 10,
+          "customer_name": "พิมพ์ใจ จันทร์เพ็ญ",
+          "room_spent": "16850.00",
+          "shop_spent": "3104.00",
+          "medical_spent": "850.00",
+          "total_spent": "20804.00"
+        },
+        {
+          "customer_id": 11,
+          "customer_name": "นพดล วงศ์ไทย",
+          "room_spent": "2800.00",
+          "shop_spent": "12574.00",
+          "medical_spent": "0",
+          "total_spent": "15374.00"
+        },
+        {
+          "customer_id": 12,
+          "customer_name": "ศิริพร เจริญผล",
+          "room_spent": "11600.00",
+          "shop_spent": "6465.00",
+          "medical_spent": "2150.00",
+          "total_spent": "20215.00"
+        }
+      ]
+    },
+    "v_low_stock_products": {
+      "count": 5,
+      "cols": [
+        "product_id",
+        "name",
+        "category",
+        "price",
+        "stock_qty"
+      ],
+      "sample": [
+        {
+          "product_id": 5,
+          "name": "ขนมขัดฟันสุนัข",
+          "category": "อาหารสุนัข",
+          "price": "95.00",
+          "stock_qty": 6
+        },
+        {
+          "product_id": 11,
+          "name": "ขนมแมวเลีย",
+          "category": "อาหารแมว",
+          "price": "75.00",
+          "stock_qty": 7
+        },
+        {
+          "product_id": 34,
+          "name": "บ้านแมวผ้า",
+          "category": "ที่นอนและบ้าน",
+          "price": "1290.00",
+          "stock_qty": 7
+        },
+        {
+          "product_id": 17,
+          "name": "ล้อวิ่งแฮมสเตอร์",
+          "category": "ของเล่น",
+          "price": "199.00",
+          "stock_qty": 7
+        },
+        {
+          "product_id": 39,
+          "name": "โปรไบโอติกสัตว์เลี้ยง",
+          "category": "อาหารเสริม",
+          "price": "420.00",
+          "stock_qty": 8
+        }
+      ]
+    },
+    "v_medical_case_detail": {
+      "count": 70,
+      "cols": [
+        "record_id",
+        "record_date",
+        "customer_name",
+        "pet_name",
+        "pet_type",
+        "pet_age",
+        "room_number",
+        "hospital_name",
+        "doctor_name",
+        "diagnosis",
+        "is_emergency",
+        "treatment_cost"
+      ],
+      "sample": [
+        {
+          "record_id": 1,
+          "record_date": "2025-01-20T03:30:00.000Z",
+          "customer_name": "กิตติ บุญมา",
+          "pet_name": "ทูน่า",
+          "pet_type": "bird",
+          "pet_age": 3,
+          "room_number": "P03",
+          "hospital_name": "สัตวแพทย์ศูนย์บางนา",
+          "doctor_name": "สพ.ญ. ปวีณา ใจดี",
+          "diagnosis": "ไม่ทานอาหาร ซึม",
+          "is_emergency": false,
+          "treatment_cost": "1150.00"
+        },
+        {
+          "record_id": 2,
+          "record_date": "2025-02-03T08:30:00.000Z",
+          "customer_name": "วรรณา รักษา",
+          "pet_name": "บัตเตอร์",
+          "pet_type": "dog",
+          "pet_age": 1,
+          "room_number": "D06",
+          "hospital_name": "โรงพยาบาลสัตว์ 24 ชั่วโมง รัชดา",
+          "doctor_name": "สพ.ญ. ลลนา สุขภาพ",
+          "diagnosis": "พยาธิภายใน",
+          "is_emergency": false,
+          "treatment_cost": "500.00"
+        },
+        {
+          "record_id": 3,
+          "record_date": "2025-02-26T08:00:00.000Z",
+          "customer_name": "เบญจมาศ สายทอง",
+          "pet_name": "เจ้าขุน",
+          "pet_type": "dog",
+          "pet_age": 12,
+          "room_number": "S10",
+          "hospital_name": "โรงพยาบาลสัตว์ปิ่นเกล้า",
+          "doctor_name": "สพ.ญ. ลลนา สุขภาพ",
+          "diagnosis": "ขาเจ็บ เดินกะเผลก",
+          "is_emergency": false,
+          "treatment_cost": "2300.00"
+        },
+        {
+          "record_id": 4,
+          "record_date": "2025-03-01T08:30:00.000Z",
+          "customer_name": "สุดา แก้วมณี",
+          "pet_name": "ข้าวปุ้น",
+          "pet_type": "dog",
+          "pet_age": 2,
+          "room_number": "S08",
+          "hospital_name": "คลินิกสัตว์พิเศษ Exotic Care",
+          "doctor_name": "สพ.ญ. ลลนา สุขภาพ",
+          "diagnosis": "ติดเชื้อหู",
+          "is_emergency": false,
+          "treatment_cost": "550.00"
+        },
+        {
+          "record_id": 5,
+          "record_date": "2025-03-06T13:45:00.000Z",
+          "customer_name": "สุดา แก้วมณี",
+          "pet_name": "ข้าวปุ้น",
+          "pet_type": "dog",
+          "pet_age": 2,
+          "room_number": "S08",
+          "hospital_name": "คลินิกสัตว์พิเศษ Exotic Care",
+          "doctor_name": "สพ.ญ. ลลนา สุขภาพ",
+          "diagnosis": "หายใจลำบาก",
+          "is_emergency": true,
+          "treatment_cost": "8650.00"
+        },
+        {
+          "record_id": 6,
+          "record_date": "2025-03-07T09:00:00.000Z",
+          "customer_name": "สุดา แก้วมณี",
+          "pet_name": "ข้าวปุ้น",
+          "pet_type": "dog",
+          "pet_age": 2,
+          "room_number": "S08",
+          "hospital_name": "สัตวแพทย์ศูนย์บางนา",
+          "doctor_name": "สพ.ช. ธนากร รักษาสัตว์",
+          "diagnosis": "ไม่ทานอาหาร ซึม",
+          "is_emergency": false,
+          "treatment_cost": "1650.00"
+        },
+        {
+          "record_id": 7,
+          "record_date": "2025-03-08T10:00:00.000Z",
+          "customer_name": "สุดา แก้วมณี",
+          "pet_name": "ข้าวปุ้น",
+          "pet_type": "dog",
+          "pet_age": 2,
+          "room_number": "S08",
+          "hospital_name": "โรงพยาบาลสัตว์เมืองทอง",
+          "doctor_name": "สพ.ญ. ลลนา สุขภาพ",
+          "diagnosis": "ลมแดด",
+          "is_emergency": true,
+          "treatment_cost": "4400.00"
+        },
+        {
+          "record_id": 8,
+          "record_date": "2025-03-11T12:30:00.000Z",
+          "customer_name": "เบญจมาศ สายทอง",
+          "pet_name": "เจ้าขุน",
+          "pet_type": "dog",
+          "pet_age": 12,
+          "room_number": "S04",
+          "hospital_name": "คลินิกสัตว์พิเศษ Exotic Care",
+          "doctor_name": "สพ.ญ. ลลนา สุขภาพ",
+          "diagnosis": "ลมแดด",
+          "is_emergency": true,
+          "treatment_cost": "4700.00"
+        },
+        {
+          "record_id": 9,
+          "record_date": "2025-04-22T04:00:00.000Z",
+          "customer_name": "ภานุ ทองดี",
+          "pet_name": "ทองหยิบ",
+          "pet_type": "dog",
+          "pet_age": 13,
+          "room_number": "S08",
+          "hospital_name": "โรงพยาบาลสัตว์ 24 ชั่วโมง รัชดา",
+          "doctor_name": "สพ.ญ. กมลชนก ดูแล",
+          "diagnosis": "บาดแผลจากการกัดกัน",
+          "is_emergency": true,
+          "treatment_cost": "1900.00"
+        },
+        {
+          "record_id": 10,
+          "record_date": "2025-05-08T08:45:00.000Z",
+          "customer_name": "ปรีชา ใจดี",
+          "pet_name": "น้ำตาล",
+          "pet_type": "cat",
+          "pet_age": 2,
+          "room_number": "C01",
+          "hospital_name": "โรงพยาบาลสัตว์เมืองทอง",
+          "doctor_name": "สพ.ช. ธนากร รักษาสัตว์",
+          "diagnosis": "ผิวหนังอักเสบ",
+          "is_emergency": false,
+          "treatment_cost": "400.00"
+        },
+        {
+          "record_id": 11,
+          "record_date": "2025-06-11T09:30:00.000Z",
+          "customer_name": "วรรณา รักษา",
+          "pet_name": "บัตเตอร์",
+          "pet_type": "dog",
+          "pet_age": 1,
+          "room_number": "S01",
+          "hospital_name": "โรงพยาบาลสัตว์รามอินทรา",
+          "doctor_name": "สพ.ช. ธนากร รักษาสัตว์",
+          "diagnosis": "ติดเชื้อหู",
+          "is_emergency": false,
+          "treatment_cost": "850.00"
+        },
+        {
+          "record_id": 12,
+          "record_date": "2025-06-15T09:30:00.000Z",
+          "customer_name": "ชัยวัฒน์ สุขสม",
+          "pet_name": "ทองหยิบ",
+          "pet_type": "dog",
+          "pet_age": 13,
+          "room_number": "S03",
+          "hospital_name": "โรงพยาบาลสัตว์ใจรักษ์",
+          "doctor_name": "สพ.ญ. กมลชนก ดูแล",
+          "diagnosis": "ไม่ทานอาหาร ซึม",
+          "is_emergency": false,
+          "treatment_cost": "650.00"
+        }
+      ]
+    },
+    "v_monthly_revenue": {
+      "count": 24,
+      "cols": [
+        "month",
+        "room_revenue",
+        "shop_revenue",
+        "total_revenue"
+      ],
+      "sample": [
+        {
+          "month": "2025-01-01T00:00:00.000Z",
+          "room_revenue": "16200.00",
+          "shop_revenue": "14592.00",
+          "total_revenue": "30792.00"
+        },
+        {
+          "month": "2025-02-01T00:00:00.000Z",
+          "room_revenue": "18450.00",
+          "shop_revenue": "13519.00",
+          "total_revenue": "31969.00"
+        },
+        {
+          "month": "2025-03-01T00:00:00.000Z",
+          "room_revenue": "26000.00",
+          "shop_revenue": "17742.00",
+          "total_revenue": "43742.00"
+        },
+        {
+          "month": "2025-04-01T00:00:00.000Z",
+          "room_revenue": "6000.00",
+          "shop_revenue": "4092.00",
+          "total_revenue": "10092.00"
+        },
+        {
+          "month": "2025-05-01T00:00:00.000Z",
+          "room_revenue": "3500.00",
+          "shop_revenue": "6038.00",
+          "total_revenue": "9538.00"
+        },
+        {
+          "month": "2025-06-01T00:00:00.000Z",
+          "room_revenue": "18250.00",
+          "shop_revenue": "8045.00",
+          "total_revenue": "26295.00"
+        },
+        {
+          "month": "2025-07-01T00:00:00.000Z",
+          "room_revenue": "19700.00",
+          "shop_revenue": "11032.00",
+          "total_revenue": "30732.00"
+        },
+        {
+          "month": "2025-08-01T00:00:00.000Z",
+          "room_revenue": "21000.00",
+          "shop_revenue": "16811.00",
+          "total_revenue": "37811.00"
+        },
+        {
+          "month": "2025-09-01T00:00:00.000Z",
+          "room_revenue": "13150.00",
+          "shop_revenue": "26139.00",
+          "total_revenue": "39289.00"
+        },
+        {
+          "month": "2025-10-01T00:00:00.000Z",
+          "room_revenue": "13150.00",
+          "shop_revenue": "11334.00",
+          "total_revenue": "24484.00"
+        },
+        {
+          "month": "2025-11-01T00:00:00.000Z",
+          "room_revenue": "6400.00",
+          "shop_revenue": "23662.00",
+          "total_revenue": "30062.00"
+        },
+        {
+          "month": "2025-12-01T00:00:00.000Z",
+          "room_revenue": "17150.00",
+          "shop_revenue": "14511.00",
+          "total_revenue": "31661.00"
+        }
+      ]
+    },
+    "v_product_sales": {
+      "count": 43,
+      "cols": [
+        "product_id",
+        "name",
+        "category",
+        "price",
+        "stock_qty",
+        "qty_sold",
+        "revenue"
+      ],
+      "sample": [
+        {
+          "product_id": 22,
+          "name": "ชามอาหารสแตนเลส",
+          "category": "อุปกรณ์",
+          "price": "99.00",
+          "stock_qty": 89,
+          "qty_sold": 21,
+          "revenue": "2079.00"
+        },
+        {
+          "product_id": 11,
+          "name": "ขนมแมวเลีย",
+          "category": "อาหารแมว",
+          "price": "75.00",
+          "stock_qty": 7,
+          "qty_sold": 9,
+          "revenue": "675.00"
+        },
+        {
+          "product_id": 42,
+          "name": "อาหารนก 1 กก.",
+          "category": "อาหารสัตว์เล็ก",
+          "price": "110.00",
+          "stock_qty": 76,
+          "qty_sold": 0,
+          "revenue": "0"
+        },
+        {
+          "product_id": 40,
+          "name": "อาหารกระต่าย 1 กก.",
+          "category": "อาหารสัตว์เล็ก",
+          "price": "150.00",
+          "stock_qty": 24,
+          "qty_sold": 21,
+          "revenue": "3150.00"
+        },
+        {
+          "product_id": 43,
+          "name": "อาหารแฮมสเตอร์ 500 ก.",
+          "category": "อาหารสัตว์เล็ก",
+          "price": "90.00",
+          "stock_qty": 67,
+          "qty_sold": 0,
+          "revenue": "0"
+        },
+        {
+          "product_id": 9,
+          "name": "อาหารลูกแมว 1 กก.",
+          "category": "อาหารแมว",
+          "price": "260.00",
+          "stock_qty": 18,
+          "qty_sold": 21,
+          "revenue": "5460.00"
+        },
+        {
+          "product_id": 15,
+          "name": "ไม้ตกแมว",
+          "category": "ของเล่น",
+          "price": "59.00",
+          "stock_qty": 117,
+          "qty_sold": 13,
+          "revenue": "767.00"
+        },
+        {
+          "product_id": 26,
+          "name": "ทรายแมวภูเขาไฟ 10 ลิตร",
+          "category": "สุขอนามัย",
+          "price": "240.00",
+          "stock_qty": 52,
+          "qty_sold": 26,
+          "revenue": "6240.00"
+        },
+        {
+          "product_id": 19,
+          "name": "สายจูงสุนัข 1.5 เมตร",
+          "category": "อุปกรณ์",
+          "price": "199.00",
+          "stock_qty": 130,
+          "qty_sold": 13,
+          "revenue": "2587.00"
+        },
+        {
+          "product_id": 30,
+          "name": "แปรงหวีขน",
+          "category": "สุขอนามัย",
+          "price": "120.00",
+          "stock_qty": 106,
+          "qty_sold": 14,
+          "revenue": "1680.00"
+        },
+        {
+          "product_id": 21,
+          "name": "กรงเดินทางขนาด M",
+          "category": "อุปกรณ์",
+          "price": "890.00",
+          "stock_qty": 51,
+          "qty_sold": 34,
+          "revenue": "30260.00"
+        },
+        {
+          "product_id": 3,
+          "name": "อาหารลูกสุนัข 1.5 กก.",
+          "category": "อาหารสุนัข",
+          "price": "320.00",
+          "stock_qty": 44,
+          "qty_sold": 33,
+          "revenue": "10560.00"
+        }
+      ]
+    },
+    "v_room_type_performance": {
+      "count": 4,
+      "cols": [
+        "room_type",
+        "total_rooms",
+        "total_bookings",
+        "total_nights",
+        "revenue"
+      ],
+      "sample": [
+        {
+          "room_type": "Cat Suite",
+          "total_rooms": 8,
+          "total_bookings": 36,
+          "total_nights": 236,
+          "revenue": "82600.00"
+        },
+        {
+          "room_type": "Deluxe Dog",
+          "total_rooms": 6,
+          "total_bookings": 33,
+          "total_nights": 189,
+          "revenue": "103950.00"
+        },
+        {
+          "room_type": "Small Pet",
+          "total_rooms": 6,
+          "total_bookings": 18,
+          "total_nights": 105,
+          "revenue": "21000.00"
+        },
+        {
+          "room_type": "Standard Dog",
+          "total_rooms": 10,
+          "total_bookings": 76,
+          "total_nights": 470,
+          "revenue": "141000.00"
+        }
+      ]
+    },
+    "v_vet_hospital_summary": {
+      "count": 8,
+      "cols": [
+        "hospital_id",
+        "hospital_name",
+        "total_cases",
+        "emergency_cases",
+        "total_cost",
+        "avg_cost"
+      ],
+      "sample": [
+        {
+          "hospital_id": 1,
+          "hospital_name": "โรงพยาบาลสัตว์ใจรักษ์",
+          "total_cases": 12,
+          "emergency_cases": 5,
+          "total_cost": "20850.00",
+          "avg_cost": "1737.50"
+        },
+        {
+          "hospital_id": 2,
+          "hospital_name": "คลินิกสัตว์เลี้ยงสุขใจ",
+          "total_cases": 3,
+          "emergency_cases": 0,
+          "total_cost": "4200.00",
+          "avg_cost": "1400.00"
+        },
+        {
+          "hospital_id": 3,
+          "hospital_name": "โรงพยาบาลสัตว์เมืองทอง",
+          "total_cases": 8,
+          "emergency_cases": 3,
+          "total_cost": "12100.00",
+          "avg_cost": "1512.50"
+        },
+        {
+          "hospital_id": 4,
+          "hospital_name": "สัตวแพทย์ศูนย์บางนา",
+          "total_cases": 7,
+          "emergency_cases": 2,
+          "total_cost": "9900.00",
+          "avg_cost": "1414.29"
+        },
+        {
+          "hospital_id": 5,
+          "hospital_name": "โรงพยาบาลสัตว์ 24 ชั่วโมง รัชดา",
+          "total_cases": 16,
+          "emergency_cases": 6,
+          "total_cost": "33200.00",
+          "avg_cost": "2075.00"
+        },
+        {
+          "hospital_id": 6,
+          "hospital_name": "คลินิกสัตว์พิเศษ Exotic Care",
+          "total_cases": 10,
+          "emergency_cases": 6,
+          "total_cost": "26700.00",
+          "avg_cost": "2670.00"
+        },
+        {
+          "hospital_id": 7,
+          "hospital_name": "โรงพยาบาลสัตว์ปิ่นเกล้า",
+          "total_cases": 7,
+          "emergency_cases": 2,
+          "total_cost": "10400.00",
+          "avg_cost": "1485.71"
+        },
+        {
+          "hospital_id": 8,
+          "hospital_name": "โรงพยาบาลสัตว์รามอินทรา",
+          "total_cases": 7,
+          "emergency_cases": 0,
+          "total_cost": "4700.00",
+          "avg_cost": "671.43"
+        }
+      ]
+    }
+  },
+  "queries": [
+    {
+      "head": "Q1.1 [INNER JOIN 5 ตาราง]",
+      "comment": "Q1.1 [INNER JOIN 5 ตาราง]\nคำถาม: ตอนนี้สัตว์เลี้ยงตัวใดพักอยู่ห้องไหน เจ้าของคือใคร และฝากถึงวันที่เท่าไร",
+      "sql": "SELECT  u.full_name AS owner, p.name AS pet, p.type, r.room_number, r.room_type, b.start_date, b.end_date\nFROM    bookings b\nINNER JOIN customers c ON c.customer_id = b.customer_id\nINNER JOIN users     u ON u.user_id     = c.user_id\nINNER JOIN pets      p ON p.pet_id      = b.pet_id\nINNER JOIN rooms     r ON r.room_id     = b.room_id\nWHERE   b.status = 'checked_in'\nORDER BY r.room_number;",
+      "cols": [
+        "owner",
+        "pet",
+        "type",
+        "room_number",
+        "room_type",
+        "start_date",
+        "end_date"
+      ],
+      "rows": [
+        {
+          "owner": "ปรีชา ใจดี",
+          "pet": "ลาเต้",
+          "type": "cat",
+          "room_number": "C02",
+          "room_type": "Cat Suite",
+          "start_date": "2026-11-10T00:00:00.000Z",
+          "end_date": "2026-11-15T00:00:00.000Z"
+        },
+        {
+          "owner": "ปรีชา ใจดี",
+          "pet": "น้ำตาล",
+          "type": "cat",
+          "room_number": "C04",
+          "room_type": "Cat Suite",
+          "start_date": "2026-11-10T00:00:00.000Z",
+          "end_date": "2026-11-15T00:00:00.000Z"
+        },
+        {
+          "owner": "วิชัย สุขสม",
+          "pet": "พุดดิ้ง",
+          "type": "other",
+          "room_number": "P01",
+          "room_type": "Small Pet",
+          "start_date": "2026-11-10T00:00:00.000Z",
+          "end_date": "2026-11-17T00:00:00.000Z"
+        },
+        {
+          "owner": "พงศกร คงเจริญ",
+          "pet": "ถั่ว",
+          "type": "hamster",
+          "room_number": "P03",
+          "room_type": "Small Pet",
+          "start_date": "2026-11-12T00:00:00.000Z",
+          "end_date": "2026-11-18T00:00:00.000Z"
+        },
+        {
+          "owner": "วิชัย สุขสม",
+          "pet": "เจ้าขุน",
+          "type": "dog",
+          "room_number": "S09",
+          "room_type": "Standard Dog",
+          "start_date": "2026-11-11T00:00:00.000Z",
+          "end_date": "2026-11-18T00:00:00.000Z"
+        }
+      ],
+      "total": 5
+    },
+    {
+      "head": "Q1.2 [LEFT JOIN]",
+      "comment": "Q1.2 [LEFT JOIN]\nคำถาม: สินค้าใดบ้างที่ยังไม่เคยถูกขายเลย (เพื่อพิจารณาทำโปรโมชั่น/เลิกสต็อก)",
+      "sql": "SELECT  pr.product_id, pr.name, pr.category, pr.stock_qty\nFROM    products pr\nLEFT JOIN order_items oi ON oi.product_id = pr.product_id\nWHERE   oi.item_id IS NULL\nORDER BY pr.category, pr.name;",
+      "cols": [
+        "product_id",
+        "name",
+        "category",
+        "stock_qty"
+      ],
+      "rows": [
+        {
+          "product_id": 42,
+          "name": "อาหารนก 1 กก.",
+          "category": "อาหารสัตว์เล็ก",
+          "stock_qty": 76
+        },
+        {
+          "product_id": 43,
+          "name": "อาหารแฮมสเตอร์ 500 ก.",
+          "category": "อาหารสัตว์เล็ก",
+          "stock_qty": 67
+        }
+      ],
+      "total": 2
+    },
+    {
+      "head": "Q1.3 [JOIN 4 ตาราง ข้ามระบบ: ห้องพัก -> โรงพยาบาล]",
+      "comment": "Q1.3 [JOIN 4 ตาราง ข้ามระบบ: ห้องพัก -> โรงพยาบาล]\nคำถาม: สัตว์ที่ถูกส่งตรวจรักษาตัวใดบ้าง ส่งไปโรงพยาบาลไหน ด้วยอาการอะไร และค่าใช้จ่ายเท่าไร",
+      "sql": "SELECT  p.name AS pet, p.type, h.hospital_name, m.diagnosis, m.is_emergency, m.treatment_cost, (m.record_date AT TIME ZONE 'Asia/Bangkok')::date AS record_date\nFROM    medical_records m\nJOIN    bookings b      ON b.booking_id  = m.booking_id\nJOIN    pets p          ON p.pet_id      = b.pet_id\nJOIN    vet_hospitals h ON h.hospital_id = m.hospital_id\nORDER BY m.record_date DESC;",
+      "cols": [
+        "pet",
+        "type",
+        "hospital_name",
+        "diagnosis",
+        "is_emergency",
+        "treatment_cost",
+        "record_date"
+      ],
+      "rows": [
+        {
+          "pet": "ถั่ว",
+          "type": "hamster",
+          "hospital_name": "โรงพยาบาลสัตว์ 24 ชั่วโมง รัชดา",
+          "diagnosis": "ท้องเสียเฉียบพลัน",
+          "is_emergency": false,
+          "treatment_cost": "1300.00",
+          "record_date": "2026-11-13T00:00:00.000Z"
+        },
+        {
+          "pet": "พุดดิ้ง",
+          "type": "other",
+          "hospital_name": "โรงพยาบาลสัตว์รามอินทรา",
+          "diagnosis": "ท้องเสียเฉียบพลัน",
+          "is_emergency": false,
+          "treatment_cost": "750.00",
+          "record_date": "2026-11-12T00:00:00.000Z"
+        },
+        {
+          "pet": "ข้าวปุ้น",
+          "type": "dog",
+          "hospital_name": "คลินิกสัตว์พิเศษ Exotic Care",
+          "diagnosis": "บาดแผลจากการกัดกัน",
+          "is_emergency": true,
+          "treatment_cost": "2400.00",
+          "record_date": "2026-10-30T00:00:00.000Z"
+        },
+        {
+          "pet": "ข้าวปุ้น",
+          "type": "dog",
+          "hospital_name": "โรงพยาบาลสัตว์ปิ่นเกล้า",
+          "diagnosis": "อาเจียนต่อเนื่อง",
+          "is_emergency": true,
+          "treatment_cost": "3000.00",
+          "record_date": "2026-10-28T00:00:00.000Z"
+        },
+        {
+          "pet": "ทองหยิบ",
+          "type": "dog",
+          "hospital_name": "โรงพยาบาลสัตว์ใจรักษ์",
+          "diagnosis": "ฉีดวัคซีนรวม",
+          "is_emergency": false,
+          "treatment_cost": "650.00",
+          "record_date": "2026-10-28T00:00:00.000Z"
+        },
+        {
+          "pet": "น้ำตาล",
+          "type": "cat",
+          "hospital_name": "โรงพยาบาลสัตว์ปิ่นเกล้า",
+          "diagnosis": "อาเจียนต่อเนื่อง",
+          "is_emergency": true,
+          "treatment_cost": "1950.00",
+          "record_date": "2026-10-10T00:00:00.000Z"
+        },
+        {
+          "pet": "น้ำตาล",
+          "type": "cat",
+          "hospital_name": "โรงพยาบาลสัตว์ปิ่นเกล้า",
+          "diagnosis": "ท้องเสียเฉียบพลัน",
+          "is_emergency": false,
+          "treatment_cost": "900.00",
+          "record_date": "2026-10-09T00:00:00.000Z"
+        },
+        {
+          "pet": "ทองหยิบ",
+          "type": "dog",
+          "hospital_name": "โรงพยาบาลสัตว์ใจรักษ์",
+          "diagnosis": "ติดเชื้อหู",
+          "is_emergency": false,
+          "treatment_cost": "550.00",
+          "record_date": "2026-09-25T00:00:00.000Z"
+        },
+        {
+          "pet": "บัตเตอร์",
+          "type": "dog",
+          "hospital_name": "สัตวแพทย์ศูนย์บางนา",
+          "diagnosis": "ตรวจสุขภาพก่อนฝาก",
+          "is_emergency": false,
+          "treatment_cost": "650.00",
+          "record_date": "2026-09-13T00:00:00.000Z"
+        },
+        {
+          "pet": "เจ้าขุน",
+          "type": "dog",
+          "hospital_name": "โรงพยาบาลสัตว์ใจรักษ์",
+          "diagnosis": "อาเจียนต่อเนื่อง",
+          "is_emergency": true,
+          "treatment_cost": "2350.00",
+          "record_date": "2026-08-28T00:00:00.000Z"
+        },
+        {
+          "pet": "โก๋",
+          "type": "dog",
+          "hospital_name": "สัตวแพทย์ศูนย์บางนา",
+          "diagnosis": "ขาเจ็บ เดินกะเผลก",
+          "is_emergency": false,
+          "treatment_cost": "1900.00",
+          "record_date": "2026-07-17T00:00:00.000Z"
+        },
+        {
+          "pet": "บัตเตอร์",
+          "type": "dog",
+          "hospital_name": "สัตวแพทย์ศูนย์บางนา",
+          "diagnosis": "ขาเจ็บ เดินกะเผลก",
+          "is_emergency": false,
+          "treatment_cost": "1200.00",
+          "record_date": "2026-07-10T00:00:00.000Z"
+        },
+        {
+          "pet": "บัตเตอร์",
+          "type": "dog",
+          "hospital_name": "คลินิกสัตว์พิเศษ Exotic Care",
+          "diagnosis": "ผิวหนังอักเสบ",
+          "is_emergency": false,
+          "treatment_cost": "650.00",
+          "record_date": "2026-07-10T00:00:00.000Z"
+        },
+        {
+          "pet": "ก้อนกลม",
+          "type": "other",
+          "hospital_name": "โรงพยาบาลสัตว์ 24 ชั่วโมง รัชดา",
+          "diagnosis": "หายใจลำบาก",
+          "is_emergency": true,
+          "treatment_cost": "8950.00",
+          "record_date": "2026-07-07T00:00:00.000Z"
+        },
+        {
+          "pet": "บัตเตอร์",
+          "type": "dog",
+          "hospital_name": "โรงพยาบาลสัตว์ปิ่นเกล้า",
+          "diagnosis": "ท้องเสียเฉียบพลัน",
+          "is_emergency": false,
+          "treatment_cost": "750.00",
+          "record_date": "2026-07-07T00:00:00.000Z"
+        },
+        {
+          "pet": "ก้อนกลม",
+          "type": "other",
+          "hospital_name": "โรงพยาบาลสัตว์รามอินทรา",
+          "diagnosis": "ท้องเสียเฉียบพลัน",
+          "is_emergency": false,
+          "treatment_cost": "950.00",
+          "record_date": "2026-07-06T00:00:00.000Z"
+        },
+        {
+          "pet": "ก้อนกลม",
+          "type": "other",
+          "hospital_name": "โรงพยาบาลสัตว์ 24 ชั่วโมง รัชดา",
+          "diagnosis": "บาดแผลจากการกัดกัน",
+          "is_emergency": true,
+          "treatment_cost": "3900.00",
+          "record_date": "2026-07-04T00:00:00.000Z"
+        },
+        {
+          "pet": "โมจิ",
+          "type": "dog",
+          "hospital_name": "โรงพยาบาลสัตว์รามอินทรา",
+          "diagnosis": "ฉีดวัคซีนรวม",
+          "is_emergency": false,
+          "treatment_cost": "600.00",
+          "record_date": "2026-06-01T00:00:00.000Z"
+        },
+        {
+          "pet": "โก๋",
+          "type": "dog",
+          "hospital_name": "โรงพยาบาลสัตว์ 24 ชั่วโมง รัชดา",
+          "diagnosis": "ขาเจ็บ เดินกะเผลก",
+          "is_emergency": false,
+          "treatment_cost": "1200.00",
+          "record_date": "2026-05-24T00:00:00.000Z"
+        },
+        {
+          "pet": "โก๋",
+          "type": "dog",
+          "hospital_name": "โรงพยาบาลสัตว์ 24 ชั่วโมง รัชดา",
+          "diagnosis": "ไม่ทานอาหาร ซึม",
+          "is_emergency": false,
+          "treatment_cost": "750.00",
+          "record_date": "2026-05-23T00:00:00.000Z"
+        },
+        {
+          "pet": "โก๋",
+          "type": "dog",
+          "hospital_name": "คลินิกสัตว์เลี้ยงสุขใจ",
+          "diagnosis": "ฉีดวัคซีนรวม",
+          "is_emergency": false,
+          "treatment_cost": "550.00",
+          "record_date": "2026-05-22T00:00:00.000Z"
+        },
+        {
+          "pet": "ข้าวปุ้น",
+          "type": "dog",
+          "hospital_name": "โรงพยาบาลสัตว์เมืองทอง",
+          "diagnosis": "บาดแผลจากการกัดกัน",
+          "is_emergency": true,
+          "treatment_cost": "2400.00",
+          "record_date": "2026-05-08T00:00:00.000Z"
+        },
+        {
+          "pet": "โมจิ",
+          "type": "dog",
+          "hospital_name": "โรงพยาบาลสัตว์ใจรักษ์",
+          "diagnosis": "ผิวหนังอักเสบ",
+          "is_emergency": false,
+          "treatment_cost": "550.00",
+          "record_date": "2026-04-15T00:00:00.000Z"
+        },
+        {
+          "pet": "มะลิ",
+          "type": "cat",
+          "hospital_name": "คลินิกสัตว์พิเศษ Exotic Care",
+          "diagnosis": "ลมแดด",
+          "is_emergency": true,
+          "treatment_cost": "2600.00",
+          "record_date": "2026-04-15T00:00:00.000Z"
+        },
+        {
+          "pet": "โมจิ",
+          "type": "dog",
+          "hospital_name": "โรงพยาบาลสัตว์ 24 ชั่วโมง รัชดา",
+          "diagnosis": "ฉีดวัคซีนรวม",
+          "is_emergency": false,
+          "treatment_cost": "750.00",
+          "record_date": "2026-04-12T00:00:00.000Z"
+        },
+        {
+          "pet": "บัตเตอร์",
+          "type": "dog",
+          "hospital_name": "โรงพยาบาลสัตว์ใจรักษ์",
+          "diagnosis": "อาเจียนต่อเนื่อง",
+          "is_emergency": true,
+          "treatment_cost": "1250.00",
+          "record_date": "2026-04-12T00:00:00.000Z"
+        },
+        {
+          "pet": "แบมบู",
+          "type": "dog",
+          "hospital_name": "โรงพยาบาลสัตว์รามอินทรา",
+          "diagnosis": "ตรวจสุขภาพก่อนฝาก",
+          "is_emergency": false,
+          "treatment_cost": "650.00",
+          "record_date": "2026-02-23T00:00:00.000Z"
+        },
+        {
+          "pet": "ถั่วดำ",
+          "type": "dog",
+          "hospital_name": "โรงพยาบาลสัตว์ปิ่นเกล้า",
+          "diagnosis": "ตรวจสุขภาพก่อนฝาก",
+          "is_emergency": false,
+          "treatment_cost": "650.00",
+          "record_date": "2026-02-03T00:00:00.000Z"
+        },
+        {
+          "pet": "น้ำตาล",
+          "type": "cat",
+          "hospital_name": "โรงพยาบาลสัตว์ 24 ชั่วโมง รัชดา",
+          "diagnosis": "หายใจลำบาก",
+          "is_emergency": true,
+          "treatment_cost": "4900.00",
+          "record_date": "2026-01-30T00:00:00.000Z"
+        },
+        {
+          "pet": "บัตเตอร์",
+          "type": "dog",
+          "hospital_name": "คลินิกสัตว์พิเศษ Exotic Care",
+          "diagnosis": "ติดเชื้อหู",
+          "is_emergency": false,
+          "treatment_cost": "500.00",
+          "record_date": "2026-01-22T00:00:00.000Z"
+        },
+        {
+          "pet": "น้ำตาล",
+          "type": "cat",
+          "hospital_name": "โรงพยาบาลสัตว์ 24 ชั่วโมง รัชดา",
+          "diagnosis": "บาดแผลจากการกัดกัน",
+          "is_emergency": true,
+          "treatment_cost": "3850.00",
+          "record_date": "2026-01-21T00:00:00.000Z"
+        },
+        {
+          "pet": "ทองหยิบ",
+          "type": "dog",
+          "hospital_name": "สัตวแพทย์ศูนย์บางนา",
+          "diagnosis": "อาเจียนต่อเนื่อง",
+          "is_emergency": true,
+          "treatment_cost": "1550.00",
+          "record_date": "2026-01-21T00:00:00.000Z"
+        },
+        {
+          "pet": "ทองหยิบ",
+          "type": "dog",
+          "hospital_name": "คลินิกสัตว์พิเศษ Exotic Care",
+          "diagnosis": "บาดแผลจากการกัดกัน",
+          "is_emergency": true,
+          "treatment_cost": "2400.00",
+          "record_date": "2026-01-14T00:00:00.000Z"
+        },
+        {
+          "pet": "โมจิ",
+          "type": "dog",
+          "hospital_name": "โรงพยาบาลสัตว์ใจรักษ์",
+          "diagnosis": "ตรวจสุขภาพก่อนฝาก",
+          "is_emergency": false,
+          "treatment_cost": "800.00",
+          "record_date": "2026-01-06T00:00:00.000Z"
+        },
+        {
+          "pet": "กระต่ายน้อย",
+          "type": "rabbit",
+          "hospital_name": "โรงพยาบาลสัตว์ใจรักษ์",
+          "diagnosis": "บาดแผลจากการกัดกัน",
+          "is_emergency": true,
+          "treatment_cost": "1650.00",
+          "record_date": "2025-12-18T00:00:00.000Z"
+        },
+        {
+          "pet": "เจ้าขุน",
+          "type": "dog",
+          "hospital_name": "โรงพยาบาลสัตว์ใจรักษ์",
+          "diagnosis": "ขาเจ็บ เดินกะเผลก",
+          "is_emergency": false,
+          "treatment_cost": "2050.00",
+          "record_date": "2025-12-16T00:00:00.000Z"
+        },
+        {
+          "pet": "เจ้าขุน",
+          "type": "dog",
+          "hospital_name": "โรงพยาบาลสัตว์เมืองทอง",
+          "diagnosis": "บาดแผลจากการกัดกัน",
+          "is_emergency": true,
+          "treatment_cost": "1950.00",
+          "record_date": "2025-12-15T00:00:00.000Z"
+        },
+        {
+          "pet": "เจ้าขุน",
+          "type": "dog",
+          "hospital_name": "คลินิกสัตว์เลี้ยงสุขใจ",
+          "diagnosis": "ไม่ทานอาหาร ซึม",
+          "is_emergency": false,
+          "treatment_cost": "1500.00",
+          "record_date": "2025-12-13T00:00:00.000Z"
+        },
+        {
+          "pet": "ทองหยิบ",
+          "type": "dog",
+          "hospital_name": "โรงพยาบาลสัตว์เมืองทอง",
+          "diagnosis": "พยาธิภายใน",
+          "is_emergency": false,
+          "treatment_cost": "350.00",
+          "record_date": "2025-12-04T00:00:00.000Z"
+        },
+        {
+          "pet": "น้ำตาล",
+          "type": "cat",
+          "hospital_name": "คลินิกสัตว์พิเศษ Exotic Care",
+          "diagnosis": "ติดเชื้อหู",
+          "is_emergency": false,
+          "treatment_cost": "450.00",
+          "record_date": "2025-12-03T00:00:00.000Z"
+        },
+        {
+          "pet": "น้ำตาล",
+          "type": "cat",
+          "hospital_name": "โรงพยาบาลสัตว์เมืองทอง",
+          "diagnosis": "ท้องเสียเฉียบพลัน",
+          "is_emergency": false,
+          "treatment_cost": "700.00",
+          "record_date": "2025-12-03T00:00:00.000Z"
+        },
+        {
+          "pet": "บัตเตอร์",
+          "type": "dog",
+          "hospital_name": "โรงพยาบาลสัตว์รามอินทรา",
+          "diagnosis": "ตรวจสุขภาพก่อนฝาก",
+          "is_emergency": false,
+          "treatment_cost": "350.00",
+          "record_date": "2025-12-03T00:00:00.000Z"
+        },
+        {
+          "pet": "บัตเตอร์",
+          "type": "dog",
+          "hospital_name": "โรงพยาบาลสัตว์ 24 ชั่วโมง รัชดา",
+          "diagnosis": "ลมแดด",
+          "is_emergency": true,
+          "treatment_cost": "2350.00",
+          "record_date": "2025-12-02T00:00:00.000Z"
+        },
+        {
+          "pet": "บัตเตอร์",
+          "type": "dog",
+          "hospital_name": "โรงพยาบาลสัตว์เมืองทอง",
+          "diagnosis": "ติดเชื้อหู",
+          "is_emergency": false,
+          "treatment_cost": "900.00",
+          "record_date": "2025-12-02T00:00:00.000Z"
+        },
+        {
+          "pet": "น้ำตาล",
+          "type": "cat",
+          "hospital_name": "โรงพยาบาลสัตว์รามอินทรา",
+          "diagnosis": "ติดเชื้อหู",
+          "is_emergency": false,
+          "treatment_cost": "550.00",
+          "record_date": "2025-10-24T00:00:00.000Z"
+        },
+        {
+          "pet": "ข้าวปุ้น",
+          "type": "dog",
+          "hospital_name": "คลินิกสัตว์เลี้ยงสุขใจ",
+          "diagnosis": "ขาเจ็บ เดินกะเผลก",
+          "is_emergency": false,
+          "treatment_cost": "2150.00",
+          "record_date": "2025-10-10T00:00:00.000Z"
+        },
+        {
+          "pet": "น้ำตาล",
+          "type": "cat",
+          "hospital_name": "โรงพยาบาลสัตว์เมืองทอง",
+          "diagnosis": "ท้องเสียเฉียบพลัน",
+          "is_emergency": false,
+          "treatment_cost": "1000.00",
+          "record_date": "2025-09-13T00:00:00.000Z"
+        },
+        {
+          "pet": "ลาเต้",
+          "type": "cat",
+          "hospital_name": "โรงพยาบาลสัตว์ใจรักษ์",
+          "diagnosis": "บาดแผลจากการกัดกัน",
+          "is_emergency": true,
+          "treatment_cost": "3100.00",
+          "record_date": "2025-09-06T00:00:00.000Z"
+        },
+        {
+          "pet": "มะพร้าว",
+          "type": "dog",
+          "hospital_name": "สัตวแพทย์ศูนย์บางนา",
+          "diagnosis": "อาเจียนต่อเนื่อง",
+          "is_emergency": true,
+          "treatment_cost": "1800.00",
+          "record_date": "2025-08-24T00:00:00.000Z"
+        },
+        {
+          "pet": "โมจิ",
+          "type": "dog",
+          "hospital_name": "โรงพยาบาลสัตว์ 24 ชั่วโมง รัชดา",
+          "diagnosis": "ท้องเสียเฉียบพลัน",
+          "is_emergency": false,
+          "treatment_cost": "700.00",
+          "record_date": "2025-08-24T00:00:00.000Z"
+        },
+        {
+          "pet": "มะพร้าว",
+          "type": "dog",
+          "hospital_name": "โรงพยาบาลสัตว์ 24 ชั่วโมง รัชดา",
+          "diagnosis": "ตรวจสุขภาพก่อนฝาก",
+          "is_emergency": false,
+          "treatment_cost": "300.00",
+          "record_date": "2025-08-14T00:00:00.000Z"
+        },
+        {
+          "pet": "มะพร้าว",
+          "type": "dog",
+          "hospital_name": "โรงพยาบาลสัตว์ใจรักษ์",
+          "diagnosis": "หายใจลำบาก",
+          "is_emergency": true,
+          "treatment_cost": "6700.00",
+          "record_date": "2025-08-12T00:00:00.000Z"
+        },
+        {
+          "pet": "มะพร้าว",
+          "type": "dog",
+          "hospital_name": "โรงพยาบาลสัตว์ 24 ชั่วโมง รัชดา",
+          "diagnosis": "ฉีดวัคซีนรวม",
+          "is_emergency": false,
+          "treatment_cost": "800.00",
+          "record_date": "2025-08-04T00:00:00.000Z"
+        },
+        {
+          "pet": "เจ้าขุน",
+          "type": "dog",
+          "hospital_name": "โรงพยาบาลสัตว์ใจรักษ์",
+          "diagnosis": "ตรวจสุขภาพก่อนฝาก",
+          "is_emergency": false,
+          "treatment_cost": "550.00",
+          "record_date": "2025-08-03T00:00:00.000Z"
+        },
+        {
+          "pet": "ถั่วดำ",
+          "type": "dog",
+          "hospital_name": "โรงพยาบาลสัตว์ 24 ชั่วโมง รัชดา",
+          "diagnosis": "ผิวหนังอักเสบ",
+          "is_emergency": false,
+          "treatment_cost": "650.00",
+          "record_date": "2025-08-01T00:00:00.000Z"
+        },
+        {
+          "pet": "ทองหยิบ",
+          "type": "dog",
+          "hospital_name": "คลินิกสัตว์พิเศษ Exotic Care",
+          "diagnosis": "บาดแผลจากการกัดกัน",
+          "is_emergency": true,
+          "treatment_cost": "3800.00",
+          "record_date": "2025-07-25T00:00:00.000Z"
+        },
+        {
+          "pet": "ส้มจี๊ด",
+          "type": "cat",
+          "hospital_name": "โรงพยาบาลสัตว์ปิ่นเกล้า",
+          "diagnosis": "ฉีดวัคซีนรวม",
+          "is_emergency": false,
+          "treatment_cost": "850.00",
+          "record_date": "2025-06-24T00:00:00.000Z"
+        },
+        {
+          "pet": "ทองหยิบ",
+          "type": "dog",
+          "hospital_name": "โรงพยาบาลสัตว์ 24 ชั่วโมง รัชดา",
+          "diagnosis": "ติดเชื้อหู",
+          "is_emergency": false,
+          "treatment_cost": "400.00",
+          "record_date": "2025-06-18T00:00:00.000Z"
+        },
+        {
+          "pet": "ทองหยิบ",
+          "type": "dog",
+          "hospital_name": "โรงพยาบาลสัตว์ใจรักษ์",
+          "diagnosis": "ไม่ทานอาหาร ซึม",
+          "is_emergency": false,
+          "treatment_cost": "650.00",
+          "record_date": "2025-06-15T00:00:00.000Z"
+        },
+        {
+          "pet": "บัตเตอร์",
+          "type": "dog",
+          "hospital_name": "โรงพยาบาลสัตว์รามอินทรา",
+          "diagnosis": "ติดเชื้อหู",
+          "is_emergency": false,
+          "treatment_cost": "850.00",
+          "record_date": "2025-06-11T00:00:00.000Z"
+        },
+        {
+          "pet": "น้ำตาล",
+          "type": "cat",
+          "hospital_name": "โรงพยาบาลสัตว์เมืองทอง",
+          "diagnosis": "ผิวหนังอักเสบ",
+          "is_emergency": false,
+          "treatment_cost": "400.00",
+          "record_date": "2025-05-08T00:00:00.000Z"
+        },
+        {
+          "pet": "ทองหยิบ",
+          "type": "dog",
+          "hospital_name": "โรงพยาบาลสัตว์ 24 ชั่วโมง รัชดา",
+          "diagnosis": "บาดแผลจากการกัดกัน",
+          "is_emergency": true,
+          "treatment_cost": "1900.00",
+          "record_date": "2025-04-22T00:00:00.000Z"
+        },
+        {
+          "pet": "เจ้าขุน",
+          "type": "dog",
+          "hospital_name": "คลินิกสัตว์พิเศษ Exotic Care",
+          "diagnosis": "ลมแดด",
+          "is_emergency": true,
+          "treatment_cost": "4700.00",
+          "record_date": "2025-03-11T00:00:00.000Z"
+        },
+        {
+          "pet": "ข้าวปุ้น",
+          "type": "dog",
+          "hospital_name": "โรงพยาบาลสัตว์เมืองทอง",
+          "diagnosis": "ลมแดด",
+          "is_emergency": true,
+          "treatment_cost": "4400.00",
+          "record_date": "2025-03-08T00:00:00.000Z"
+        },
+        {
+          "pet": "ข้าวปุ้น",
+          "type": "dog",
+          "hospital_name": "สัตวแพทย์ศูนย์บางนา",
+          "diagnosis": "ไม่ทานอาหาร ซึม",
+          "is_emergency": false,
+          "treatment_cost": "1650.00",
+          "record_date": "2025-03-07T00:00:00.000Z"
+        },
+        {
+          "pet": "ข้าวปุ้น",
+          "type": "dog",
+          "hospital_name": "คลินิกสัตว์พิเศษ Exotic Care",
+          "diagnosis": "หายใจลำบาก",
+          "is_emergency": true,
+          "treatment_cost": "8650.00",
+          "record_date": "2025-03-06T00:00:00.000Z"
+        },
+        {
+          "pet": "ข้าวปุ้น",
+          "type": "dog",
+          "hospital_name": "คลินิกสัตว์พิเศษ Exotic Care",
+          "diagnosis": "ติดเชื้อหู",
+          "is_emergency": false,
+          "treatment_cost": "550.00",
+          "record_date": "2025-03-01T00:00:00.000Z"
+        },
+        {
+          "pet": "เจ้าขุน",
+          "type": "dog",
+          "hospital_name": "โรงพยาบาลสัตว์ปิ่นเกล้า",
+          "diagnosis": "ขาเจ็บ เดินกะเผลก",
+          "is_emergency": false,
+          "treatment_cost": "2300.00",
+          "record_date": "2025-02-26T00:00:00.000Z"
+        },
+        {
+          "pet": "บัตเตอร์",
+          "type": "dog",
+          "hospital_name": "โรงพยาบาลสัตว์ 24 ชั่วโมง รัชดา",
+          "diagnosis": "พยาธิภายใน",
+          "is_emergency": false,
+          "treatment_cost": "500.00",
+          "record_date": "2025-02-03T00:00:00.000Z"
+        },
+        {
+          "pet": "ทูน่า",
+          "type": "bird",
+          "hospital_name": "สัตวแพทย์ศูนย์บางนา",
+          "diagnosis": "ไม่ทานอาหาร ซึม",
+          "is_emergency": false,
+          "treatment_cost": "1150.00",
+          "record_date": "2025-01-20T00:00:00.000Z"
+        }
+      ],
+      "total": 70
+    },
+    {
+      "head": "Q1.4 [JOIN ข้ามระบบ ร้านค้า + ฝากเลี้ยง + Subquery]",
+      "comment": "Q1.4 [JOIN ข้ามระบบ ร้านค้า + ฝากเลี้ยง + Subquery]\nคำถาม: ใบสั่งซื้อที่ลูกค้าซื้อ \"ระหว่างฝากเลี้ยง\" (order ผูก booking) ใบใดมียอดสูงกว่าค่าเฉลี่ยของใบสั่งซื้อทั้งหมด และซื้ออะไรบ้าง\n#####################################################################\nกลุ่ม 2: AGGREGATE FUNCTIONS\n#####################################################################",
+      "sql": "SELECT  u.full_name AS customer, o.order_id, b.booking_id, o.total_amount,\n        STRING_AGG(pr.name, ', ' ORDER BY pr.name) AS products\nFROM    orders o\nJOIN    bookings b      ON b.booking_id  = o.booking_id\nJOIN    customers c     ON c.customer_id = o.customer_id\nJOIN    users u         ON u.user_id     = c.user_id\nJOIN    order_items oi  ON oi.order_id   = o.order_id\nJOIN    products pr     ON pr.product_id = oi.product_id\nWHERE   o.total_amount > (SELECT AVG(total_amount) FROM orders)\nGROUP BY u.full_name, o.order_id, b.booking_id, o.total_amount\nORDER BY o.total_amount DESC;",
+      "cols": [
+        "customer",
+        "order_id",
+        "booking_id",
+        "total_amount",
+        "products"
+      ],
+      "rows": [
+        {
+          "customer": "วิชัย สุขสม",
+          "order_id": 84,
+          "booking_id": 71,
+          "total_amount": "4050.00",
+          "products": "กรงเดินทางขนาด M, ที่นอนสุนัขขนาด M, หญ้าทิโมธี 500 ก., อาหารแมวเม็ดเกรดพรีเมียม 2 กก."
+        },
+        {
+          "customer": "ธีรพงษ์ จันทร์เพ็ญ",
+          "order_id": 86,
+          "booking_id": 73,
+          "total_amount": "3588.00",
+          "products": "ชามอาหารสแตนเลส, อาหารแมวเม็ดเกรดพรีเมียม 2 กก., เบาะนอนแมวทรงกลม, แชมพูแมว 250 มล."
+        },
+        {
+          "customer": "รัตนา แก้วมณี",
+          "order_id": 122,
+          "booking_id": 112,
+          "total_amount": "3278.00",
+          "products": "ตุ๊กตาเชือกขัดฟัน, น้ำพุแมวอัตโนมัติ, บ้านแมวผ้า, แผ่นรองซับสุนัข 50 แผ่น"
+        },
+        {
+          "customer": "วรรณา รักษา",
+          "order_id": 106,
+          "booking_id": 100,
+          "total_amount": "3170.00",
+          "products": "ที่นอนสุนัขขนาด M, อาหารสุนัขโต รสเนื้อ 10 กก., อุโมงค์แมว"
+        },
+        {
+          "customer": "วรรณา รักษา",
+          "order_id": 5,
+          "booking_id": 7,
+          "total_amount": "3099.00",
+          "products": "ตุ๊กตาเชือกขัดฟัน, ที่ตัดเล็บสัตว์เลี้ยง, บ้านแมวผ้า, แปรงหวีขน"
+        },
+        {
+          "customer": "ธีรพงษ์ จันทร์เพ็ญ",
+          "order_id": 130,
+          "booking_id": 119,
+          "total_amount": "3020.00",
+          "products": "กรงเดินทางขนาด M, แผ่นรองซับสุนัข 50 แผ่น"
+        },
+        {
+          "customer": "ธีรพงษ์ จันทร์เพ็ญ",
+          "order_id": 45,
+          "booking_id": 49,
+          "total_amount": "3000.00",
+          "products": "ทรายแมวเต้าหู้ 6 ลิตร, น้ำพุแมวอัตโนมัติ, หญ้าทิโมธี 500 ก."
+        },
+        {
+          "customer": "มานี พรหมมา",
+          "order_id": 158,
+          "booking_id": 136,
+          "total_amount": "2978.00",
+          "products": "ชามอาหารสแตนเลส, อาหารเปียกแมว แพ็ก 12 ซอง, อาหารเสริมบำรุงข้อ, อาหารแมวเม็ดเกรดพรีเมียม 2 กก."
+        },
+        {
+          "customer": "อนุชา สายทอง",
+          "order_id": 149,
+          "booking_id": 129,
+          "total_amount": "2760.00",
+          "products": "อาหารเปียกสุนัข แพ็ก 6 ซอง, อาหารแมวเม็ดเกรดพรีเมียม 2 กก., เจลบำรุงแมว"
+        },
+        {
+          "customer": "อนุชา สายทอง",
+          "order_id": 148,
+          "booking_id": 129,
+          "total_amount": "2735.00",
+          "products": "ลูกบอลยางสุนัข, สายจูงสุนัข 1.5 เมตร, อาหารสุนัขโต รสเนื้อ 10 กก., แชมพูแมว 250 มล."
+        },
+        {
+          "customer": "สุดา แก้วมณี",
+          "order_id": 14,
+          "booking_id": 13,
+          "total_amount": "2640.00",
+          "products": "ทรายแมวภูเขาไฟ 10 ลิตร, อาหารแมวเม็ดเกรดพรีเมียม 2 กก., แปรงหวีขน, ไก่อบแห้งสุนัข"
+        },
+        {
+          "customer": "เบญจมาศ สายทอง",
+          "order_id": 20,
+          "booking_id": 19,
+          "total_amount": "2634.00",
+          "products": "ชามอาหารสแตนเลส, ทรายแมวภูเขาไฟ 10 ลิตร, ปลอกคอพร้อมป้ายชื่อ, วิตามินบำรุงขนสุนัข"
+        },
+        {
+          "customer": "วรรณา รักษา",
+          "order_id": 7,
+          "booking_id": 7,
+          "total_amount": "2565.00",
+          "products": "ที่ตัดเล็บสัตว์เลี้ยง, น้ำพุแมวอัตโนมัติ, ปลาแห้งแมว"
+        },
+        {
+          "customer": "ภานุ ทองดี",
+          "order_id": 82,
+          "booking_id": 68,
+          "total_amount": "2460.00",
+          "products": "กรงเดินทางขนาด M, อาหารแมวเม็ดเกรดพรีเมียม 2 กก., อุโมงค์แมว"
+        },
+        {
+          "customer": "วรรณา รักษา",
+          "order_id": 39,
+          "booking_id": 38,
+          "total_amount": "2437.00",
+          "products": "กระเป๋าสะพายสัตว์เลี้ยง, ลูกบอลยางสุนัข, อาหารเปียกแมว แพ็ก 12 ซอง, อุโมงค์แมว"
+        },
+        {
+          "customer": "ภานุ ทองดี",
+          "order_id": 72,
+          "booking_id": 63,
+          "total_amount": "2430.00",
+          "products": "ผ้าห่มสัตว์เลี้ยง, วิตามินบำรุงขนสุนัข, อาหารแมวเม็ดเกรดพรีเมียม 2 กก."
+        },
+        {
+          "customer": "ปรีชา ใจดี",
+          "order_id": 178,
+          "booking_id": 152,
+          "total_amount": "2370.00",
+          "products": "อาหารกระต่าย 1 กก., อาหารแมวเม็ดเกรดพรีเมียม 2 กก., เจลบำรุงแมว"
+        },
+        {
+          "customer": "สุดา แก้วมณี",
+          "order_id": 13,
+          "booking_id": 13,
+          "total_amount": "2260.00",
+          "products": "กรงเดินทางขนาด M, ทรายแมวเต้าหู้ 6 ลิตร, เบาะนอนแมวทรงกลม"
+        },
+        {
+          "customer": "รัตนา แก้วมณี",
+          "order_id": 80,
+          "booking_id": 64,
+          "total_amount": "2250.00",
+          "products": "อาหารลูกสุนัข 1.5 กก., แผ่นรองซับสุนัข 50 แผ่น, ไก่อบแห้งสุนัข"
+        },
+        {
+          "customer": "นภา ศรีสุข",
+          "order_id": 134,
+          "booking_id": 124,
+          "total_amount": "2150.00",
+          "products": "อาหารลูกแมว 1 กก., อาหารแมวโต รสทูน่า 1.2 กก., อุโมงค์แมว"
+        },
+        {
+          "customer": "วีระ เจริญผล",
+          "order_id": 145,
+          "booking_id": 127,
+          "total_amount": "2140.00",
+          "products": "อาหารสุนัขโต รสเนื้อ 10 กก., แปรงหวีขน"
+        },
+        {
+          "customer": "พิมพ์ใจ จันทร์เพ็ญ",
+          "order_id": 10,
+          "booking_id": 10,
+          "total_amount": "2069.00",
+          "products": "สายจูงสุนัข 1.5 เมตร, อาหารลูกแมว 1 กก., อาหารสุนัขโต เกรดพรีเมียม 3 กก."
+        },
+        {
+          "customer": "ลลิตา บุญมา",
+          "order_id": 6,
+          "booking_id": 5,
+          "total_amount": "1920.00",
+          "products": "น้ำพุแมวอัตโนมัติ, หญ้าทิโมธี 500 ก."
+        },
+        {
+          "customer": "สุรชัย นามวงศ์",
+          "order_id": 171,
+          "booking_id": 149,
+          "total_amount": "1808.00",
+          "products": "ล้อวิ่งแฮมสเตอร์, อาหารลูกแมว 1 กก., อาหารแมวโต รสทูน่า 1.2 กก., แผ่นรองซับสุนัข 50 แผ่น"
+        }
+      ],
+      "total": 24
+    },
+    {
+      "head": "Q2.1 [COUNT(*), COUNT(DISTINCT), SUM, AVG, MIN, MAX ครบทุกฟังก์ชัน]",
+      "comment": "Q2.1 [COUNT(*), COUNT(DISTINCT), SUM, AVG, MIN, MAX ครบทุกฟังก์ชัน]\nคำถาม: ภาพรวมใบสั่งซื้อทั้งหมดของร้าน (จำนวนใบ, จำนวนลูกค้า, ยอดรวม, เฉลี่ย, ต่ำสุด, สูงสุด)",
+      "sql": "SELECT  COUNT(*)                    AS total_orders,\n        COUNT(DISTINCT customer_id) AS distinct_customers,\n        SUM(total_amount)           AS total_sales,\n        ROUND(AVG(total_amount), 2) AS avg_order_value,\n        MIN(total_amount)           AS min_order,\n        MAX(total_amount)           AS max_order\nFROM    orders;",
+      "cols": [
+        "total_orders",
+        "distinct_customers",
+        "total_sales",
+        "avg_order_value",
+        "min_order",
+        "max_order"
+      ],
+      "rows": [
+        {
+          "total_orders": 180,
+          "distinct_customers": 32,
+          "total_sales": "321117.00",
+          "avg_order_value": "1783.98",
+          "min_order": "59.00",
+          "max_order": "6940.00"
+        }
+      ],
+      "total": 1
+    },
+    {
+      "head": "Q2.2 [Aggregate + JOIN]",
+      "comment": "Q2.2 [Aggregate + JOIN]\nคำถาม: หมวดหมู่สินค้าใดสร้างยอดขายสูงสุด และขายได้กี่ชิ้น",
+      "sql": "SELECT  pr.category,\n        SUM(oi.quantity)                  AS units_sold,\n        SUM(oi.quantity * oi.unit_price)  AS revenue\nFROM    order_items oi\nJOIN    products pr ON pr.product_id = oi.product_id\nGROUP BY pr.category\nORDER BY revenue DESC;",
+      "cols": [
+        "category",
+        "units_sold",
+        "revenue"
+      ],
+      "rows": [
+        {
+          "category": "อุปกรณ์",
+          "units_sold": 134,
+          "revenue": "72348.00"
+        },
+        {
+          "category": "ที่นอนและบ้าน",
+          "units_sold": 91,
+          "revenue": "58390.00"
+        },
+        {
+          "category": "อาหารสุนัข",
+          "units_sold": 134,
+          "revenue": "51045.00"
+        },
+        {
+          "category": "อาหารเสริม",
+          "units_sold": 108,
+          "revenue": "41190.00"
+        },
+        {
+          "category": "อาหารแมว",
+          "units_sold": 136,
+          "revenue": "40575.00"
+        },
+        {
+          "category": "สุขอนามัย",
+          "units_sold": 150,
+          "revenue": "32165.00"
+        },
+        {
+          "category": "ของเล่น",
+          "units_sold": 116,
+          "revenue": "16854.00"
+        },
+        {
+          "category": "อาหารสัตว์เล็ก",
+          "units_sold": 51,
+          "revenue": "8550.00"
+        }
+      ],
+      "total": 8
+    },
+    {
+      "head": "Q2.3 [Aggregate + CASE WHEN : นับแยกสถานะในแถวเดียว]",
+      "comment": "Q2.3 [Aggregate + CASE WHEN : นับแยกสถานะในแถวเดียว]\nคำถาม: การจองห้องพักแต่ละสถานะมีกี่รายการ และอัตราการยกเลิกเป็นกี่เปอร์เซ็นต์",
+      "sql": "SELECT  COUNT(*)                                                  AS total_bookings,\n        SUM(CASE WHEN status = 'pending'     THEN 1 ELSE 0 END)   AS pending,\n        SUM(CASE WHEN status = 'confirmed'   THEN 1 ELSE 0 END)   AS confirmed,\n        SUM(CASE WHEN status = 'checked_in'  THEN 1 ELSE 0 END)   AS checked_in,\n        SUM(CASE WHEN status = 'checked_out' THEN 1 ELSE 0 END)   AS checked_out,\n        SUM(CASE WHEN status = 'cancelled'   THEN 1 ELSE 0 END)   AS cancelled,\n        ROUND(100.0 * SUM(CASE WHEN status = 'cancelled' THEN 1 ELSE 0 END) / COUNT(*), 1) AS cancel_rate_pct\nFROM    bookings;",
+      "cols": [
+        "total_bookings",
+        "pending",
+        "confirmed",
+        "checked_in",
+        "checked_out",
+        "cancelled",
+        "cancel_rate_pct"
+      ],
+      "rows": [
+        {
+          "total_bookings": 170,
+          "pending": 4,
+          "confirmed": 12,
+          "checked_in": 5,
+          "checked_out": 142,
+          "cancelled": 7,
+          "cancel_rate_pct": "4.1"
+        }
+      ],
+      "total": 1
+    },
+    {
+      "head": "Q2.4 [Aggregate + CASE WHEN + JOIN]",
+      "comment": "Q2.4 [Aggregate + CASE WHEN + JOIN]\nคำถาม: ค่ารักษาพยาบาลแยกตามประเภทสัตว์ เป็นเคสฉุกเฉินกี่เคส/เคสทั่วไปกี่เคส และค่าใช้จ่ายรวม\n#####################################################################\nกลุ่ม 3: GROUPING FUNCTIONS\n#####################################################################",
+      "sql": "SELECT  p.type,\n        COUNT(*)                                              AS cases,\n        SUM(CASE WHEN m.is_emergency THEN 1 ELSE 0 END)       AS emergency_cases,\n        SUM(CASE WHEN NOT m.is_emergency THEN 1 ELSE 0 END)   AS normal_cases,\n        SUM(m.treatment_cost)                                 AS total_cost\nFROM    medical_records m\nJOIN    bookings b ON b.booking_id = m.booking_id\nJOIN    pets p     ON p.pet_id     = b.pet_id\nGROUP BY p.type\nORDER BY total_cost DESC;",
+      "cols": [
+        "type",
+        "cases",
+        "emergency_cases",
+        "normal_cases",
+        "total_cost"
+      ],
+      "rows": [
+        {
+          "type": "dog",
+          "cases": 51,
+          "emergency_cases": 16,
+          "normal_cases": 35,
+          "total_cost": "82150.00"
+        },
+        {
+          "type": "cat",
+          "cases": 12,
+          "emergency_cases": 5,
+          "normal_cases": 7,
+          "total_cost": "21250.00"
+        },
+        {
+          "type": "other",
+          "cases": 4,
+          "emergency_cases": 2,
+          "normal_cases": 2,
+          "total_cost": "14550.00"
+        },
+        {
+          "type": "rabbit",
+          "cases": 1,
+          "emergency_cases": 1,
+          "normal_cases": 0,
+          "total_cost": "1650.00"
+        },
+        {
+          "type": "hamster",
+          "cases": 1,
+          "emergency_cases": 0,
+          "normal_cases": 1,
+          "total_cost": "1300.00"
+        },
+        {
+          "type": "bird",
+          "cases": 1,
+          "emergency_cases": 0,
+          "normal_cases": 1,
+          "total_cost": "1150.00"
+        }
+      ],
+      "total": 6
+    },
+    {
+      "head": "Q3.1 [GROUP BY > 1 คอลัมน์ + HAVING]",
+      "comment": "Q3.1 [GROUP BY > 1 คอลัมน์ + HAVING]\nคำถาม: ประเภทห้อง x สถานะการจอง ที่มีมากกว่า 1 รายการ และมีรายได้รวมเท่าไร",
+      "sql": "SELECT  r.room_type, b.status, COUNT(*) AS bookings,\n        SUM(GREATEST(b.end_date - b.start_date, 1) * r.price_per_night) AS revenue\nFROM    bookings b\nJOIN    rooms r ON r.room_id = b.room_id\nGROUP BY r.room_type, b.status\nHAVING  COUNT(*) > 1\nORDER BY r.room_type, revenue DESC;",
+      "cols": [
+        "room_type",
+        "status",
+        "bookings",
+        "revenue"
+      ],
+      "rows": [
+        {
+          "room_type": "Cat Suite",
+          "status": "checked_out",
+          "bookings": 31,
+          "revenue": "74550.00"
+        },
+        {
+          "room_type": "Cat Suite",
+          "status": "cancelled",
+          "bookings": 4,
+          "revenue": "9450.00"
+        },
+        {
+          "room_type": "Cat Suite",
+          "status": "checked_in",
+          "bookings": 2,
+          "revenue": "3500.00"
+        },
+        {
+          "room_type": "Cat Suite",
+          "status": "confirmed",
+          "bookings": 2,
+          "revenue": "2100.00"
+        },
+        {
+          "room_type": "Deluxe Dog",
+          "status": "checked_out",
+          "bookings": 30,
+          "revenue": "96250.00"
+        },
+        {
+          "room_type": "Deluxe Dog",
+          "status": "confirmed",
+          "bookings": 3,
+          "revenue": "7700.00"
+        },
+        {
+          "room_type": "Deluxe Dog",
+          "status": "cancelled",
+          "bookings": 2,
+          "revenue": "4950.00"
+        },
+        {
+          "room_type": "Small Pet",
+          "status": "checked_out",
+          "bookings": 13,
+          "revenue": "16400.00"
+        },
+        {
+          "room_type": "Small Pet",
+          "status": "checked_in",
+          "bookings": 2,
+          "revenue": "2600.00"
+        },
+        {
+          "room_type": "Small Pet",
+          "status": "confirmed",
+          "bookings": 2,
+          "revenue": "1000.00"
+        },
+        {
+          "room_type": "Standard Dog",
+          "status": "checked_out",
+          "bookings": 68,
+          "revenue": "127800.00"
+        },
+        {
+          "room_type": "Standard Dog",
+          "status": "confirmed",
+          "bookings": 5,
+          "revenue": "7200.00"
+        },
+        {
+          "room_type": "Standard Dog",
+          "status": "pending",
+          "bookings": 2,
+          "revenue": "3900.00"
+        }
+      ],
+      "total": 13
+    },
+    {
+      "head": "Q3.2 [ROLLUP : พร้อมยอดรวมย่อยและยอดรวมทั้งหมด]",
+      "comment": "Q3.2 [ROLLUP : พร้อมยอดรวมย่อยและยอดรวมทั้งหมด]\nคำถาม: รายได้ห้องพักแยกตามประเภทห้อง และเดือนที่เริ่มฝาก พร้อมยอดรวมย่อยรายประเภทห้อง และรวมทั้งหมด\n       (NULL ในคอลัมน์ month = แถวรวมย่อยของประเภทห้อง, NULL ทั้งสองคอลัมน์ = รวมทั้งหมด)",
+      "sql": "SELECT  r.room_type,\n        TO_CHAR(DATE_TRUNC('month', b.start_date), 'YYYY-MM') AS start_month,\n        COUNT(*) AS bookings,\n        SUM(GREATEST(b.end_date - b.start_date, 1) * r.price_per_night) AS revenue\nFROM    bookings b\nJOIN    rooms r ON r.room_id = b.room_id\nWHERE   b.status <> 'cancelled'\nGROUP BY ROLLUP (r.room_type, TO_CHAR(DATE_TRUNC('month', b.start_date), 'YYYY-MM'))\nORDER BY r.room_type NULLS LAST, start_month NULLS LAST;",
+      "cols": [
+        "room_type",
+        "start_month",
+        "bookings",
+        "revenue"
+      ],
+      "rows": [
+        {
+          "room_type": "Cat Suite",
+          "start_month": "2025-02",
+          "bookings": 2,
+          "revenue": "4550.00"
+        },
+        {
+          "room_type": "Cat Suite",
+          "start_month": "2025-03",
+          "bookings": 2,
+          "revenue": "4200.00"
+        },
+        {
+          "room_type": "Cat Suite",
+          "start_month": "2025-04",
+          "bookings": 1,
+          "revenue": "1750.00"
+        },
+        {
+          "room_type": "Cat Suite",
+          "start_month": "2025-05",
+          "bookings": 1,
+          "revenue": "3500.00"
+        },
+        {
+          "room_type": "Cat Suite",
+          "start_month": "2025-06",
+          "bookings": 1,
+          "revenue": "3500.00"
+        },
+        {
+          "room_type": "Cat Suite",
+          "start_month": "2025-07",
+          "bookings": 3,
+          "revenue": "5950.00"
+        },
+        {
+          "room_type": "Cat Suite",
+          "start_month": "2025-08",
+          "bookings": 1,
+          "revenue": "2800.00"
+        },
+        {
+          "room_type": "Cat Suite",
+          "start_month": "2025-09",
+          "bookings": 3,
+          "revenue": "10150.00"
+        },
+        {
+          "room_type": "Cat Suite",
+          "start_month": "2025-10",
+          "bookings": 3,
+          "revenue": "8750.00"
+        },
+        {
+          "room_type": "Cat Suite",
+          "start_month": "2025-12",
+          "bookings": 2,
+          "revenue": "4550.00"
+        },
+        {
+          "room_type": "Cat Suite",
+          "start_month": "2026-01",
+          "bookings": 5,
+          "revenue": "13300.00"
+        },
+        {
+          "room_type": "Cat Suite",
+          "start_month": "2026-04",
+          "bookings": 1,
+          "revenue": "700.00"
+        },
+        {
+          "room_type": "Cat Suite",
+          "start_month": "2026-05",
+          "bookings": 1,
+          "revenue": "1400.00"
+        },
+        {
+          "room_type": "Cat Suite",
+          "start_month": "2026-08",
+          "bookings": 1,
+          "revenue": "1750.00"
+        },
+        {
+          "room_type": "Cat Suite",
+          "start_month": "2026-09",
+          "bookings": 1,
+          "revenue": "2100.00"
+        },
+        {
+          "room_type": "Cat Suite",
+          "start_month": "2026-10",
+          "bookings": 3,
+          "revenue": "5600.00"
+        },
+        {
+          "room_type": "Cat Suite",
+          "start_month": "2026-11",
+          "bookings": 5,
+          "revenue": "8050.00"
+        },
+        {
+          "room_type": "Cat Suite",
+          "start_month": null,
+          "bookings": 36,
+          "revenue": "82600.00"
+        },
+        {
+          "room_type": "Deluxe Dog",
+          "start_month": "2025-01",
+          "bookings": 2,
+          "revenue": "6600.00"
+        },
+        {
+          "room_type": "Deluxe Dog",
+          "start_month": "2025-02",
+          "bookings": 2,
+          "revenue": "8800.00"
+        },
+        {
+          "room_type": "Deluxe Dog",
+          "start_month": "2025-03",
+          "bookings": 2,
+          "revenue": "8800.00"
+        },
+        {
+          "room_type": "Deluxe Dog",
+          "start_month": "2025-04",
+          "bookings": 1,
+          "revenue": "2750.00"
+        },
+        {
+          "room_type": "Deluxe Dog",
+          "start_month": "2025-06",
+          "bookings": 1,
+          "revenue": "2750.00"
+        },
+        {
+          "room_type": "Deluxe Dog",
+          "start_month": "2025-07",
+          "bookings": 2,
+          "revenue": "7150.00"
+        },
+        {
+          "room_type": "Deluxe Dog",
+          "start_month": "2025-08",
+          "bookings": 1,
+          "revenue": "3300.00"
+        },
+        {
+          "room_type": "Deluxe Dog",
+          "start_month": "2025-10",
+          "bookings": 1,
+          "revenue": "4400.00"
+        },
+        {
+          "room_type": "Deluxe Dog",
+          "start_month": "2025-11",
+          "bookings": 1,
+          "revenue": "5500.00"
+        },
+        {
+          "room_type": "Deluxe Dog",
+          "start_month": "2025-12",
+          "bookings": 5,
+          "revenue": "11000.00"
+        },
+        {
+          "room_type": "Deluxe Dog",
+          "start_month": "2026-01",
+          "bookings": 1,
+          "revenue": "1650.00"
+        },
+        {
+          "room_type": "Deluxe Dog",
+          "start_month": "2026-02",
+          "bookings": 4,
+          "revenue": "14850.00"
+        },
+        {
+          "room_type": "Deluxe Dog",
+          "start_month": "2026-03",
+          "bookings": 1,
+          "revenue": "3300.00"
+        },
+        {
+          "room_type": "Deluxe Dog",
+          "start_month": "2026-05",
+          "bookings": 1,
+          "revenue": "2750.00"
+        },
+        {
+          "room_type": "Deluxe Dog",
+          "start_month": "2026-06",
+          "bookings": 1,
+          "revenue": "1100.00"
+        },
+        {
+          "room_type": "Deluxe Dog",
+          "start_month": "2026-09",
+          "bookings": 1,
+          "revenue": "5500.00"
+        },
+        {
+          "room_type": "Deluxe Dog",
+          "start_month": "2026-10",
+          "bookings": 3,
+          "revenue": "6050.00"
+        },
+        {
+          "room_type": "Deluxe Dog",
+          "start_month": "2026-11",
+          "bookings": 2,
+          "revenue": "6050.00"
+        },
+        {
+          "room_type": "Deluxe Dog",
+          "start_month": "2026-12",
+          "bookings": 1,
+          "revenue": "1650.00"
+        },
+        {
+          "room_type": "Deluxe Dog",
+          "start_month": null,
+          "bookings": 33,
+          "revenue": "103950.00"
+        },
+        {
+          "room_type": "Small Pet",
+          "start_month": "2025-01",
+          "bookings": 1,
+          "revenue": "1800.00"
+        },
+        {
+          "room_type": "Small Pet",
+          "start_month": "2025-03",
+          "bookings": 2,
+          "revenue": "3400.00"
+        },
+        {
+          "room_type": "Small Pet",
+          "start_month": "2025-08",
+          "bookings": 1,
+          "revenue": "2000.00"
+        },
+        {
+          "room_type": "Small Pet",
+          "start_month": "2025-12",
+          "bookings": 2,
+          "revenue": "1600.00"
+        },
+        {
+          "room_type": "Small Pet",
+          "start_month": "2026-01",
+          "bookings": 2,
+          "revenue": "1600.00"
+        },
+        {
+          "room_type": "Small Pet",
+          "start_month": "2026-07",
+          "bookings": 1,
+          "revenue": "1000.00"
+        },
+        {
+          "room_type": "Small Pet",
+          "start_month": "2026-08",
+          "bookings": 3,
+          "revenue": "4600.00"
+        },
+        {
+          "room_type": "Small Pet",
+          "start_month": "2026-10",
+          "bookings": 1,
+          "revenue": "400.00"
+        },
+        {
+          "room_type": "Small Pet",
+          "start_month": "2026-11",
+          "bookings": 4,
+          "revenue": "4000.00"
+        },
+        {
+          "room_type": "Small Pet",
+          "start_month": "2026-12",
+          "bookings": 1,
+          "revenue": "600.00"
+        },
+        {
+          "room_type": "Small Pet",
+          "start_month": null,
+          "bookings": 18,
+          "revenue": "21000.00"
+        },
+        {
+          "room_type": "Standard Dog",
+          "start_month": "2025-01",
+          "bookings": 4,
+          "revenue": "7800.00"
+        },
+        {
+          "room_type": "Standard Dog",
+          "start_month": "2025-02",
+          "bookings": 2,
+          "revenue": "5100.00"
+        },
+        {
+          "room_type": "Standard Dog",
+          "start_month": "2025-03",
+          "bookings": 4,
+          "revenue": "9600.00"
+        },
+        {
+          "room_type": "Standard Dog",
+          "start_month": "2025-04",
+          "bookings": 1,
+          "revenue": "1500.00"
+        },
+        {
+          "room_type": "Standard Dog",
+          "start_month": "2025-06",
+          "bookings": 6,
+          "revenue": "12000.00"
+        },
+        {
+          "room_type": "Standard Dog",
+          "start_month": "2025-07",
+          "bookings": 4,
+          "revenue": "6600.00"
+        },
+        {
+          "room_type": "Standard Dog",
+          "start_month": "2025-08",
+          "bookings": 5,
+          "revenue": "12900.00"
+        },
+        {
+          "room_type": "Standard Dog",
+          "start_month": "2025-09",
+          "bookings": 1,
+          "revenue": "3000.00"
+        },
+        {
+          "room_type": "Standard Dog",
+          "start_month": "2025-11",
+          "bookings": 1,
+          "revenue": "900.00"
+        },
+        {
+          "room_type": "Standard Dog",
+          "start_month": "2026-01",
+          "bookings": 6,
+          "revenue": "11700.00"
+        },
+        {
+          "room_type": "Standard Dog",
+          "start_month": "2026-02",
+          "bookings": 2,
+          "revenue": "3300.00"
+        },
+        {
+          "room_type": "Standard Dog",
+          "start_month": "2026-03",
+          "bookings": 5,
+          "revenue": "11100.00"
+        },
+        {
+          "room_type": "Standard Dog",
+          "start_month": "2026-04",
+          "bookings": 9,
+          "revenue": "15300.00"
+        },
+        {
+          "room_type": "Standard Dog",
+          "start_month": "2026-05",
+          "bookings": 3,
+          "revenue": "5100.00"
+        },
+        {
+          "room_type": "Standard Dog",
+          "start_month": "2026-06",
+          "bookings": 3,
+          "revenue": "4800.00"
+        },
+        {
+          "room_type": "Standard Dog",
+          "start_month": "2026-07",
+          "bookings": 4,
+          "revenue": "9000.00"
+        },
+        {
+          "room_type": "Standard Dog",
+          "start_month": "2026-08",
+          "bookings": 3,
+          "revenue": "1800.00"
+        },
+        {
+          "room_type": "Standard Dog",
+          "start_month": "2026-09",
+          "bookings": 3,
+          "revenue": "3600.00"
+        },
+        {
+          "room_type": "Standard Dog",
+          "start_month": "2026-10",
+          "bookings": 2,
+          "revenue": "2700.00"
+        },
+        {
+          "room_type": "Standard Dog",
+          "start_month": "2026-11",
+          "bookings": 6,
+          "revenue": "9300.00"
+        },
+        {
+          "room_type": "Standard Dog",
+          "start_month": "2026-12",
+          "bookings": 2,
+          "revenue": "3900.00"
+        },
+        {
+          "room_type": "Standard Dog",
+          "start_month": null,
+          "bookings": 76,
+          "revenue": "141000.00"
+        },
+        {
+          "room_type": null,
+          "start_month": null,
+          "bookings": 163,
+          "revenue": "348550.00"
+        }
+      ],
+      "total": 72
+    },
+    {
+      "head": "Q3.3 [GROUP BY + HAVING + JOIN]",
+      "comment": "Q3.3 [GROUP BY + HAVING + JOIN]\nคำถาม: ลูกค้าคนใดฝากเลี้ยงตั้งแต่ 2 ครั้งขึ้นไป (ลูกค้าประจำ) และรวมกี่คืน",
+      "sql": "SELECT  u.full_name AS customer, COUNT(*) AS bookings,\n        SUM(GREATEST(b.end_date - b.start_date, 1)) AS total_nights\nFROM    bookings b\nJOIN    customers c ON c.customer_id = b.customer_id\nJOIN    users u     ON u.user_id     = c.user_id\nWHERE   b.status <> 'cancelled'\nGROUP BY u.full_name\nHAVING  COUNT(*) >= 2\nORDER BY bookings DESC, total_nights DESC;",
+      "cols": [
+        "customer",
+        "bookings",
+        "total_nights"
+      ],
+      "rows": [
+        {
+          "customer": "ภานุ ทองดี",
+          "bookings": 16,
+          "total_nights": 97
+        },
+        {
+          "customer": "เบญจมาศ สายทอง",
+          "bookings": 16,
+          "total_nights": 97
+        },
+        {
+          "customer": "รัตนา แก้วมณี",
+          "bookings": 12,
+          "total_nights": 79
+        },
+        {
+          "customer": "วรรณา รักษา",
+          "bookings": 12,
+          "total_nights": 73
+        },
+        {
+          "customer": "ปรีชา ใจดี",
+          "bookings": 10,
+          "total_nights": 73
+        },
+        {
+          "customer": "ชัยวัฒน์ สุขสม",
+          "bookings": 10,
+          "total_nights": 51
+        },
+        {
+          "customer": "วิชัย สุขสม",
+          "bookings": 10,
+          "total_nights": 42
+        },
+        {
+          "customer": "กิตติ บุญมา",
+          "bookings": 8,
+          "total_nights": 53
+        },
+        {
+          "customer": "สุดา แก้วมณี",
+          "bookings": 7,
+          "total_nights": 49
+        },
+        {
+          "customer": "นภา ศรีสุข",
+          "bookings": 7,
+          "total_nights": 48
+        },
+        {
+          "customer": "เอกชัย มั่นคง",
+          "bookings": 6,
+          "total_nights": 41
+        },
+        {
+          "customer": "สุรชัย นามวงศ์",
+          "bookings": 6,
+          "total_nights": 38
+        },
+        {
+          "customer": "ลลิตา บุญมา",
+          "bookings": 6,
+          "total_nights": 29
+        },
+        {
+          "customer": "พิมพ์ใจ จันทร์เพ็ญ",
+          "bookings": 5,
+          "total_nights": 47
+        },
+        {
+          "customer": "ศิริพร เจริญผล",
+          "bookings": 5,
+          "total_nights": 30
+        },
+        {
+          "customer": "มานี พรหมมา",
+          "bookings": 5,
+          "total_nights": 29
+        },
+        {
+          "customer": "ธีรพงษ์ จันทร์เพ็ญ",
+          "bookings": 5,
+          "total_nights": 24
+        },
+        {
+          "customer": "พงศกร คงเจริญ",
+          "bookings": 5,
+          "total_nights": 18
+        },
+        {
+          "customer": "อนุชา สายทอง",
+          "bookings": 2,
+          "total_nights": 16
+        },
+        {
+          "customer": "ธนา ศรีสุข",
+          "bookings": 2,
+          "total_nights": 11
+        },
+        {
+          "customer": "สมหญิง รักษา",
+          "bookings": 2,
+          "total_nights": 10
+        }
+      ],
+      "total": 21
+    },
+    {
+      "head": "Q3.4 [Window: RANK() OVER และ SUM() OVER (... ORDER BY ...)]",
+      "comment": "Q3.4 [Window: RANK() OVER และ SUM() OVER (... ORDER BY ...)]\nคำถาม: สินค้าขายดีอันดับ 1-3 ของแต่ละหมวดคืออะไร และยอดสะสมของหมวดเป็นเท่าไร\n#####################################################################\nกลุ่ม 4: STATISTICAL AND MATHEMATICAL FUNCTIONS\n#####################################################################",
+      "sql": "SELECT * FROM (\n    SELECT  category, name, revenue,\n            RANK() OVER (PARTITION BY category ORDER BY revenue DESC)           AS rank_in_category,\n            SUM(revenue) OVER (PARTITION BY category ORDER BY revenue DESC)     AS running_revenue\n    FROM    v_product_sales\n) t\nWHERE   rank_in_category <= 3\nORDER BY category, rank_in_category;",
+      "cols": [
+        "category",
+        "name",
+        "revenue",
+        "rank_in_category",
+        "running_revenue"
+      ],
+      "rows": [
+        {
+          "category": "ของเล่น",
+          "name": "อุโมงค์แมว",
+          "revenue": "7000.00",
+          "rank_in_category": 1,
+          "running_revenue": "7000.00"
+        },
+        {
+          "category": "ของเล่น",
+          "name": "ล้อวิ่งแฮมสเตอร์",
+          "revenue": "3582.00",
+          "rank_in_category": 2,
+          "running_revenue": "10582.00"
+        },
+        {
+          "category": "ของเล่น",
+          "name": "ลูกบอลยางสุนัข",
+          "revenue": "2848.00",
+          "rank_in_category": 3,
+          "running_revenue": "13430.00"
+        },
+        {
+          "category": "ที่นอนและบ้าน",
+          "name": "บ้านแมวผ้า",
+          "revenue": "23220.00",
+          "rank_in_category": 1,
+          "running_revenue": "23220.00"
+        },
+        {
+          "category": "ที่นอนและบ้าน",
+          "name": "ที่นอนสุนัขขนาด M",
+          "revenue": "18630.00",
+          "rank_in_category": 2,
+          "running_revenue": "41850.00"
+        },
+        {
+          "category": "ที่นอนและบ้าน",
+          "name": "เบาะนอนแมวทรงกลม",
+          "revenue": "10290.00",
+          "rank_in_category": 3,
+          "running_revenue": "52140.00"
+        },
+        {
+          "category": "สุขอนามัย",
+          "name": "แผ่นรองซับสุนัข 50 แผ่น",
+          "revenue": "8750.00",
+          "rank_in_category": 1,
+          "running_revenue": "8750.00"
+        },
+        {
+          "category": "สุขอนามัย",
+          "name": "ทรายแมวภูเขาไฟ 10 ลิตร",
+          "revenue": "6240.00",
+          "rank_in_category": 2,
+          "running_revenue": "14990.00"
+        },
+        {
+          "category": "สุขอนามัย",
+          "name": "แชมพูสุนัข 500 มล.",
+          "revenue": "5460.00",
+          "rank_in_category": 3,
+          "running_revenue": "20450.00"
+        },
+        {
+          "category": "อาหารสัตว์เล็ก",
+          "name": "หญ้าทิโมธี 500 ก.",
+          "revenue": "5400.00",
+          "rank_in_category": 1,
+          "running_revenue": "5400.00"
+        },
+        {
+          "category": "อาหารสัตว์เล็ก",
+          "name": "อาหารกระต่าย 1 กก.",
+          "revenue": "3150.00",
+          "rank_in_category": 2,
+          "running_revenue": "8550.00"
+        },
+        {
+          "category": "อาหารสัตว์เล็ก",
+          "name": "อาหารนก 1 กก.",
+          "revenue": "0",
+          "rank_in_category": 3,
+          "running_revenue": "8550.00"
+        },
+        {
+          "category": "อาหารสัตว์เล็ก",
+          "name": "อาหารแฮมสเตอร์ 500 ก.",
+          "revenue": "0",
+          "rank_in_category": 3,
+          "running_revenue": "8550.00"
+        },
+        {
+          "category": "อาหารสุนัข",
+          "name": "อาหารสุนัขโต รสเนื้อ 10 กก.",
+          "revenue": "21360.00",
+          "rank_in_category": 1,
+          "running_revenue": "21360.00"
+        },
+        {
+          "category": "อาหารสุนัข",
+          "name": "อาหารสุนัขโต เกรดพรีเมียม 3 กก.",
+          "revenue": "13050.00",
+          "rank_in_category": 2,
+          "running_revenue": "34410.00"
+        },
+        {
+          "category": "อาหารสุนัข",
+          "name": "อาหารลูกสุนัข 1.5 กก.",
+          "revenue": "10560.00",
+          "rank_in_category": 3,
+          "running_revenue": "44970.00"
+        },
+        {
+          "category": "อาหารเสริม",
+          "name": "โปรไบโอติกสัตว์เลี้ยง",
+          "revenue": "11760.00",
+          "rank_in_category": 1,
+          "running_revenue": "11760.00"
+        },
+        {
+          "category": "อาหารเสริม",
+          "name": "วิตามินบำรุงขนสุนัข",
+          "revenue": "11400.00",
+          "rank_in_category": 2,
+          "running_revenue": "23160.00"
+        },
+        {
+          "category": "อาหารเสริม",
+          "name": "อาหารเสริมบำรุงข้อ",
+          "revenue": "11210.00",
+          "rank_in_category": 3,
+          "running_revenue": "34370.00"
+        },
+        {
+          "category": "อาหารแมว",
+          "name": "อาหารแมวเม็ดเกรดพรีเมียม 2 กก.",
+          "revenue": "17160.00",
+          "rank_in_category": 1,
+          "running_revenue": "17160.00"
+        },
+        {
+          "category": "อาหารแมว",
+          "name": "อาหารเปียกแมว แพ็ก 12 ซอง",
+          "revenue": "9000.00",
+          "rank_in_category": 2,
+          "running_revenue": "26160.00"
+        },
+        {
+          "category": "อาหารแมว",
+          "name": "อาหารแมวโต รสทูน่า 1.2 กก.",
+          "revenue": "6720.00",
+          "rank_in_category": 3,
+          "running_revenue": "32880.00"
+        },
+        {
+          "category": "อุปกรณ์",
+          "name": "กรงเดินทางขนาด M",
+          "revenue": "30260.00",
+          "rank_in_category": 1,
+          "running_revenue": "30260.00"
+        },
+        {
+          "category": "อุปกรณ์",
+          "name": "กระเป๋าสะพายสัตว์เลี้ยง",
+          "revenue": "18000.00",
+          "rank_in_category": 2,
+          "running_revenue": "48260.00"
+        },
+        {
+          "category": "อุปกรณ์",
+          "name": "น้ำพุแมวอัตโนมัติ",
+          "revenue": "16560.00",
+          "rank_in_category": 3,
+          "running_revenue": "64820.00"
+        }
+      ],
+      "total": 25
+    },
+    {
+      "head": "Q4.1 [STDDEV, VARIANCE, ROUND]",
+      "comment": "Q4.1 [STDDEV, VARIANCE, ROUND]\nคำถาม: ยอดสั่งซื้อต่อใบกระจายตัวมากแค่ไหน (ค่าเฉลี่ย, ส่วนเบี่ยงเบนมาตรฐาน, ความแปรปรวน, สัมประสิทธิ์การแปรผัน)",
+      "sql": "SELECT  ROUND(AVG(total_amount), 2)                         AS mean_order,\n        ROUND(STDDEV(total_amount), 2)                      AS stddev_order,\n        ROUND(VARIANCE(total_amount), 2)                    AS variance_order,\n        ROUND(100 * STDDEV(total_amount) / AVG(total_amount), 1) AS cv_pct\nFROM    orders;",
+      "cols": [
+        "mean_order",
+        "stddev_order",
+        "variance_order",
+        "cv_pct"
+      ],
+      "rows": [
+        {
+          "mean_order": "1783.98",
+          "stddev_order": "1257.77",
+          "variance_order": "1581986.88",
+          "cv_pct": "70.5"
+        }
+      ],
+      "total": 1
+    },
+    {
+      "head": "Q4.2 [PERCENTILE_CONT (มัธยฐาน) + MODE() WITHIN GROUP]",
+      "comment": "Q4.2 [PERCENTILE_CONT (มัธยฐาน) + MODE() WITHIN GROUP]\nคำถาม: มัธยฐานค่ารักษาต่อเคสเป็นเท่าไร (เทียบกับค่าเฉลี่ย) และสัตว์ประเภทใดถูกส่งตรวจบ่อยที่สุด",
+      "sql": "SELECT  ROUND(AVG(m.treatment_cost), 2)                                           AS mean_cost,\n        PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY m.treatment_cost)             AS median_cost,\n        ROUND(PERCENTILE_CONT(0.9) WITHIN GROUP (ORDER BY m.treatment_cost)::numeric, 2) AS p90_cost,\n        MODE() WITHIN GROUP (ORDER BY p.type)                                     AS most_common_pet_type\nFROM    medical_records m\nJOIN    bookings b ON b.booking_id = m.booking_id\nJOIN    pets p     ON p.pet_id     = b.pet_id;",
+      "cols": [
+        "mean_cost",
+        "median_cost",
+        "p90_cost",
+        "most_common_pet_type"
+      ],
+      "rows": [
+        {
+          "mean_cost": "1743.57",
+          "median_cost": 975,
+          "p90_cost": "3855.00",
+          "most_common_pet_type": "dog"
+        }
+      ],
+      "total": 1
+    },
+    {
+      "head": "Q4.3 [CORR] (1/2)",
+      "comment": "Q4.3 [CORR]\nคำถาม: อายุสัตว์เลี้ยงมีความสัมพันธ์กับค่ารักษาหรือไม่ (ใกล้ +1 = อายุมาก ค่ารักษาสูง, ใกล้ 0 = ไม่สัมพันธ์)\n       และจำนวนคืนที่ฝากสัมพันธ์กับยอดซื้อของร้านหรือไม่",
+      "sql": "SELECT  ROUND(CORR(p.age, m.treatment_cost)::numeric, 3) AS corr_age_vs_treatment_cost,\n        COUNT(*)                                          AS n_cases\nFROM    medical_records m\nJOIN    bookings b ON b.booking_id = m.booking_id\nJOIN    pets p     ON p.pet_id     = b.pet_id;\n\nSELECT  ROUND(CORR(GREATEST(b.end_date - b.start_date, 1), o.total_amount)::numeric, 3) AS corr_nights_vs_shop_spend,\n        COUNT(*) AS n_orders\nFROM    orders o\nJOIN    bookings b ON b.booking_id = o.booking_id;",
+      "cols": [
+        "corr_age_vs_treatment_cost",
+        "n_cases"
+      ],
+      "rows": [
+        {
+          "corr_age_vs_treatment_cost": "0.015",
+          "n_cases": 70
+        }
+      ],
+      "total": 1
+    },
+    {
+      "head": "Q4.3 [CORR] (2/2)",
+      "comment": "Q4.3 [CORR]\nคำถาม: อายุสัตว์เลี้ยงมีความสัมพันธ์กับค่ารักษาหรือไม่ (ใกล้ +1 = อายุมาก ค่ารักษาสูง, ใกล้ 0 = ไม่สัมพันธ์)\n       และจำนวนคืนที่ฝากสัมพันธ์กับยอดซื้อของร้านหรือไม่",
+      "sql": "SELECT  ROUND(CORR(p.age, m.treatment_cost)::numeric, 3) AS corr_age_vs_treatment_cost,\n        COUNT(*)                                          AS n_cases\nFROM    medical_records m\nJOIN    bookings b ON b.booking_id = m.booking_id\nJOIN    pets p     ON p.pet_id     = b.pet_id;\n\nSELECT  ROUND(CORR(GREATEST(b.end_date - b.start_date, 1), o.total_amount)::numeric, 3) AS corr_nights_vs_shop_spend,\n        COUNT(*) AS n_orders\nFROM    orders o\nJOIN    bookings b ON b.booking_id = o.booking_id;",
+      "cols": [
+        "corr_nights_vs_shop_spend",
+        "n_orders"
+      ],
+      "rows": [
+        {
+          "corr_nights_vs_shop_spend": "0.029",
+          "n_orders": 70
+        }
+      ],
+      "total": 1
+    },
+    {
+      "head": "Q4.4 [LAG + อัตราการเปลี่ยนแปลง % เทียบเดือนก่อน]",
+      "comment": "Q4.4 [LAG + อัตราการเปลี่ยนแปลง % เทียบเดือนก่อน]\nคำถาม: รายได้รวม (ห้องพัก + ร้านค้า) แต่ละเดือนเติบโต/ลดลงกี่เปอร์เซ็นต์เทียบเดือนก่อนหน้า\nหมายเหตุ: ตัดเดือนที่ยังมาไม่ถึง (ธ.ค. มีแต่การจองล่วงหน้า ยังไม่มียอดขายร้านค้า) เพื่อไม่ให้ตัวเลขบิดเบือน",
+      "sql": "SELECT  month, total_revenue,\n        LAG(total_revenue) OVER (ORDER BY month)                                    AS prev_month_revenue,\n        ROUND(100.0 * (total_revenue - LAG(total_revenue) OVER (ORDER BY month))\n              / NULLIF(LAG(total_revenue) OVER (ORDER BY month), 0), 1)             AS growth_pct\nFROM    v_monthly_revenue\nWHERE   month <= DATE '2026-11-01'\nORDER BY month;",
+      "cols": [
+        "month",
+        "total_revenue",
+        "prev_month_revenue",
+        "growth_pct"
+      ],
+      "rows": [
+        {
+          "month": "2025-01-01T00:00:00.000Z",
+          "total_revenue": "30792.00",
+          "prev_month_revenue": null,
+          "growth_pct": null
+        },
+        {
+          "month": "2025-02-01T00:00:00.000Z",
+          "total_revenue": "31969.00",
+          "prev_month_revenue": "30792.00",
+          "growth_pct": "3.8"
+        },
+        {
+          "month": "2025-03-01T00:00:00.000Z",
+          "total_revenue": "43742.00",
+          "prev_month_revenue": "31969.00",
+          "growth_pct": "36.8"
+        },
+        {
+          "month": "2025-04-01T00:00:00.000Z",
+          "total_revenue": "10092.00",
+          "prev_month_revenue": "43742.00",
+          "growth_pct": "-76.9"
+        },
+        {
+          "month": "2025-05-01T00:00:00.000Z",
+          "total_revenue": "9538.00",
+          "prev_month_revenue": "10092.00",
+          "growth_pct": "-5.5"
+        },
+        {
+          "month": "2025-06-01T00:00:00.000Z",
+          "total_revenue": "26295.00",
+          "prev_month_revenue": "9538.00",
+          "growth_pct": "175.7"
+        },
+        {
+          "month": "2025-07-01T00:00:00.000Z",
+          "total_revenue": "30732.00",
+          "prev_month_revenue": "26295.00",
+          "growth_pct": "16.9"
+        },
+        {
+          "month": "2025-08-01T00:00:00.000Z",
+          "total_revenue": "37811.00",
+          "prev_month_revenue": "30732.00",
+          "growth_pct": "23.0"
+        },
+        {
+          "month": "2025-09-01T00:00:00.000Z",
+          "total_revenue": "39289.00",
+          "prev_month_revenue": "37811.00",
+          "growth_pct": "3.9"
+        },
+        {
+          "month": "2025-10-01T00:00:00.000Z",
+          "total_revenue": "24484.00",
+          "prev_month_revenue": "39289.00",
+          "growth_pct": "-37.7"
+        },
+        {
+          "month": "2025-11-01T00:00:00.000Z",
+          "total_revenue": "30062.00",
+          "prev_month_revenue": "24484.00",
+          "growth_pct": "22.8"
+        },
+        {
+          "month": "2025-12-01T00:00:00.000Z",
+          "total_revenue": "31661.00",
+          "prev_month_revenue": "30062.00",
+          "growth_pct": "5.3"
+        },
+        {
+          "month": "2026-01-01T00:00:00.000Z",
+          "total_revenue": "37014.00",
+          "prev_month_revenue": "31661.00",
+          "growth_pct": "16.9"
+        },
+        {
+          "month": "2026-02-01T00:00:00.000Z",
+          "total_revenue": "23309.00",
+          "prev_month_revenue": "37014.00",
+          "growth_pct": "-37.0"
+        },
+        {
+          "month": "2026-03-01T00:00:00.000Z",
+          "total_revenue": "29780.00",
+          "prev_month_revenue": "23309.00",
+          "growth_pct": "27.8"
+        },
+        {
+          "month": "2026-04-01T00:00:00.000Z",
+          "total_revenue": "36795.00",
+          "prev_month_revenue": "29780.00",
+          "growth_pct": "23.6"
+        },
+        {
+          "month": "2026-05-01T00:00:00.000Z",
+          "total_revenue": "26494.00",
+          "prev_month_revenue": "36795.00",
+          "growth_pct": "-28.0"
+        },
+        {
+          "month": "2026-06-01T00:00:00.000Z",
+          "total_revenue": "16687.00",
+          "prev_month_revenue": "26494.00",
+          "growth_pct": "-37.0"
+        },
+        {
+          "month": "2026-07-01T00:00:00.000Z",
+          "total_revenue": "24309.00",
+          "prev_month_revenue": "16687.00",
+          "growth_pct": "45.7"
+        },
+        {
+          "month": "2026-08-01T00:00:00.000Z",
+          "total_revenue": "31059.00",
+          "prev_month_revenue": "24309.00",
+          "growth_pct": "27.8"
+        },
+        {
+          "month": "2026-09-01T00:00:00.000Z",
+          "total_revenue": "23152.00",
+          "prev_month_revenue": "31059.00",
+          "growth_pct": "-25.5"
+        },
+        {
+          "month": "2026-10-01T00:00:00.000Z",
+          "total_revenue": "30117.00",
+          "prev_month_revenue": "23152.00",
+          "growth_pct": "30.1"
+        },
+        {
+          "month": "2026-11-01T00:00:00.000Z",
+          "total_revenue": "38334.00",
+          "prev_month_revenue": "30117.00",
+          "growth_pct": "27.3"
+        }
+      ],
+      "total": 23
+    }
+  ]
+}
