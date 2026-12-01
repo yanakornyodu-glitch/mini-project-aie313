@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%90%BE%3C/text%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27 fill=%27%231D3FD1%27%3E%3Cellipse cx=%2716%27 cy=%2721.5%27 rx=%277%27 ry=%276%27/%3E%3Ccircle cx=%277.5%27 cy=%2713%27 r=%273%27/%3E%3Ccircle cx=%2712.5%27 cy=%277.5%27 r=%273%27/%3E%3Ccircle cx=%2719.5%27 cy=%277.5%27 r=%273%27/%3E%3Ccircle cx=%2724.5%27 cy=%2713%27 r=%273%27/%3E%3C/svg%3E">
   <title>PawHouse &amp; Stay — จองห้องพักสัตว์เลี้ยงออนไลน์</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600&family=Mitr:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600&family=Bai+Jamjuree:wght@500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/customer.css">
 </head>
 <body>
@@ -16,8 +16,9 @@
 <!-- ยังไม่ได้เชื่อมระบบ -->
 <main id="off-view" class="center-wrap hidden">
   <div class="panel narrow">
-    <h1 class="brand-lg">PawHouse &amp; Stay</h1>
-    <p>ระบบจองห้องออนไลน์ยังไม่เปิดให้บริการ กรุณาติดต่อร้านโดยตรง</p>
+    <div class="logo"><svg viewBox="0 0 32 32" aria-hidden="true"><ellipse cx="16" cy="21.5" rx="7" ry="6"/><circle cx="7.5" cy="13" r="3"/><circle cx="12.5" cy="7.5" r="3"/><circle cx="19.5" cy="7.5" r="3"/><circle cx="24.5" cy="13" r="3"/></svg><span>PawHouse &amp; Stay</span></div>
+    <h2>ระบบจองออนไลน์ยังไม่เปิดให้บริการ</h2>
+    <p>กรุณาติดต่อร้านโดยตรง</p>
     <p class="note">สำหรับผู้ดูแลระบบ: เข้า <a href="admin.html">หน้าหลังบ้าน</a> เพื่อเชื่อมต่อ Supabase</p>
   </div>
 </main>
@@ -25,19 +26,34 @@
 <!-- ยังไม่ได้เข้าสู่ระบบ -->
 <main id="auth-view" class="auth-layout hidden">
   <section class="auth-hero">
-    <h1 class="brand-lg">PawHouse &amp; Stay</h1>
-    <p class="lead">ฝากน้องหมา น้องแมว และสัตว์เลี้ยงตัวเล็ก<br>เลือกห้อง ดูว่าห้องไหนว่าง แล้วจองได้เองทุกเวลา</p>
-    <ol class="steps">
-      <li>สมัครสมาชิกและยืนยันอีเมล</li>
-      <li>เพิ่มข้อมูลสัตว์เลี้ยงของคุณ</li>
-      <li>เลือกวันที่ แล้วดูห้องที่ว่างตรงกับสัตว์ของคุณ</li>
-      <li>กดจอง พนักงานจะยืนยันให้อีกครั้ง</li>
-    </ol>
-    <div class="rail" aria-hidden="true">
-      <div class="tag t-free"><i></i><b>S01</b><span>ว่าง</span></div>
-      <div class="tag t-busy"><i></i><b>S02</b><span>จองแล้ว</span></div>
-      <div class="tag t-free"><i></i><b>C01</b><span>ว่าง</span></div>
-      <div class="tag t-off"><i></i><b>P05</b><span>ปิดปรับปรุง</span></div>
+    <div class="logo"><svg viewBox="0 0 32 32" aria-hidden="true"><ellipse cx="16" cy="21.5" rx="7" ry="6"/><circle cx="7.5" cy="13" r="3"/><circle cx="12.5" cy="7.5" r="3"/><circle cx="19.5" cy="7.5" r="3"/><circle cx="24.5" cy="13" r="3"/></svg><span>PawHouse &amp; Stay</span></div>
+    <!-- แปลนตกแต่ง: แถวบน = ห้องสุนัข แถวล่าง = ห้องแมว (ลายแรเงา = ไม่ว่าง, เหลือง = ห้องที่เลือก) -->
+    <svg class="hero-plan" viewBox="0 0 400 220" aria-hidden="true">
+      <defs><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="#fff" stroke-width="1.6" opacity=".7"/></pattern></defs>
+      <rect x="20" y="20" width="360" height="180" fill="none" stroke="#fff" stroke-width="3"/>
+      <g stroke="#fff" stroke-width="2" font-size="12" font-family="Bai Jamjuree, sans-serif">
+        <rect x="20" y="20" width="60" height="70" fill="none"/><rect x="80" y="20" width="60" height="70" fill="url(#hatch)"/>
+        <rect x="140" y="20" width="60" height="70" fill="none"/><rect x="200" y="20" width="60" height="70" fill="url(#hatch)"/>
+        <rect x="260" y="20" width="120" height="70" fill="none"/>
+        <rect x="20" y="130" width="60" height="70" fill="url(#hatch)"/><rect x="80" y="130" width="60" height="70" fill="none"/>
+        <rect x="140" y="130" width="60" height="70" fill="none"/><rect x="200" y="130" width="60" height="70" fill="#FFE14D"/>
+        <rect x="260" y="130" width="60" height="70" fill="none"/><rect x="320" y="130" width="60" height="70" fill="url(#hatch)"/>
+      </g>
+      <g fill="#fff" font-size="12" font-family="Bai Jamjuree, sans-serif">
+        <text x="28" y="38">S01</text><text x="88" y="38">S02</text><text x="148" y="38">S03</text><text x="208" y="38">S04</text><text x="268" y="38">D01</text>
+        <text x="28" y="148">C01</text><text x="88" y="148">C02</text><text x="148" y="148">C03</text><text x="208" y="148" fill="#0E1A2B">C04</text><text x="268" y="148">C05</text><text x="328" y="148">C06</text>
+        <text x="200" y="114" text-anchor="middle" opacity=".8">ทางเดิน</text>
+      </g>
+    </svg>
+    <div>
+      <h1>ฝากน้องไว้กับเรา<br>เลือกห้องที่ว่างได้เองจากแปลน</h1>
+      <p class="lead">ห้องพักสำหรับสุนัข แมว และสัตว์เลี้ยงตัวเล็ก ดูสถานะห้องจริงตามวันที่ จองออนไลน์ได้ตลอดเวลา แล้วพนักงานยืนยันให้อีกครั้ง</p>
+      <ol class="steps">
+        <li>สมัครสมาชิกและยืนยันอีเมล</li>
+        <li>เพิ่มข้อมูลสัตว์เลี้ยงของคุณ</li>
+        <li>เลือกวันที่ แล้วแตะห้องที่ว่างบนแปลน</li>
+        <li>กดจอง พนักงานจะยืนยันให้อีกครั้ง</li>
+      </ol>
     </div>
   </section>
 
@@ -49,16 +65,19 @@
           <button class="tab" data-auth="register">สมัครสมาชิก</button>
         </div>
         <form id="login-form">
+          <h2>ยินดีต้อนรับกลับ</h2>
+          <p class="note">ลูกค้าและผู้ดูแลเข้าสู่ระบบที่หน้านี้ บัญชีผู้ดูแลจะไปหน้าหลังบ้านเอง</p>
           <label>อีเมล <input type="email" name="email" required autocomplete="email"></label>
           <label>รหัสผ่าน <input type="password" name="password" required minlength="6" autocomplete="current-password"></label>
-          <p id="admin-hint" class="note hidden">🔑 อีเมลผู้ดูแลระบบ — เข้าสู่ระบบแล้วจะไปที่หน้าหลังบ้าน</p>
+          <p id="admin-hint" class="note hint hidden">อีเมลผู้ดูแลระบบ เข้าสู่ระบบแล้วจะไปที่หน้าหลังบ้าน</p>
           <button class="btn primary block" type="submit">เข้าสู่ระบบ</button>
         </form>
         <form id="register-form" class="hidden">
+          <h2>สร้างบัญชีใหม่</h2>
+          <p class="note">หลังสมัคร เราจะส่งลิงก์ยืนยันไปที่อีเมล กดยืนยันก่อนจึงเข้าสู่ระบบได้</p>
           <label>ชื่อ-นามสกุล <input type="text" name="full_name" required maxlength="100" autocomplete="name"></label>
           <label>อีเมล <input type="email" name="email" required autocomplete="email"></label>
           <label>รหัสผ่าน (อย่างน้อย 6 ตัวอักษร) <input type="password" name="password" required minlength="6" autocomplete="new-password"></label>
-          <p class="note">หลังสมัคร เราจะส่งลิงก์ยืนยันไปที่อีเมล กดยืนยันก่อนจึงเข้าสู่ระบบได้</p>
           <button class="btn primary block" type="submit">สมัครสมาชิก</button>
         </form>
         <p id="auth-msg" class="msg-line"></p>
@@ -88,48 +107,52 @@
 <!-- แอปลูกค้า -->
 <div id="app-view" class="hidden">
   <header class="topbar">
-    <div class="brand">PawHouse &amp; Stay</div>
+    <div class="logo"><svg viewBox="0 0 32 32" aria-hidden="true"><ellipse cx="16" cy="21.5" rx="7" ry="6"/><circle cx="7.5" cy="13" r="3"/><circle cx="12.5" cy="7.5" r="3"/><circle cx="19.5" cy="7.5" r="3"/><circle cx="24.5" cy="13" r="3"/></svg><span>PawHouse &amp; Stay</span></div>
     <nav id="nav">
       <button data-page="rooms" class="active">ห้องพักและการจอง</button>
       <button data-page="bookings">การจองของฉัน</button>
       <button data-page="pets">สัตว์เลี้ยงของฉัน</button>
     </nav>
-    <div class="userbox"><span id="user-name"></span><button class="btn small" id="logout-btn">ออกจากระบบ</button></div>
+    <div class="userbox"><span class="av" id="user-av"></span><span id="user-name"></span><button class="btn small" id="logout-btn">ออกจากระบบ</button></div>
   </header>
 
   <main class="container">
-    <!-- ห้องพัก + สถานะ -->
+    <!-- ห้องพัก: แปลนอาคาร -->
     <section id="page-rooms" class="page">
-      <h2>เลือกห้องที่ว่าง</h2>
-      <form id="search-form" class="searchbar">
-        <label>สัตว์เลี้ยงที่จะฝาก <select id="s-pet" required></select></label>
-        <label>วันที่เข้าพัก <input type="date" id="s-start" required></label>
-        <label>วันที่ออก <input type="date" id="s-end" required></label>
-        <button class="btn primary" type="submit">ดูห้องว่าง</button>
-      </form>
-      <p class="note" id="s-hint">ห้องจะถือว่าไม่ว่างตลอดช่วงวันที่เข้าพักถึงวันที่ออก (รวมวันที่ออก)</p>
-
-      <div id="counters" class="counters"></div>
-      <div id="type-filter" class="filters"></div>
-      <div class="rail-bar"></div>
-      <div id="key-board" class="key-board"></div>
-      <div class="legend">
-        <span><i class="sw free"></i>ว่าง กดเพื่อจอง</span>
-        <span><i class="sw busy"></i>ถูกจองในช่วงนี้</span>
-        <span><i class="sw off"></i>ปิดปรับปรุง</span>
-        <span><i class="sw mis"></i>ไม่เหมาะกับสัตว์ที่เลือก</span>
+      <div class="head-row"><div><h2>แปลนห้องพัก</h2><p class="note">แตะห้องที่ว่างบนแปลน ห้องลายแรเงาไม่ว่างในช่วงวันที่เลือก (นับรวมวันที่ออก)</p></div></div>
+      <div class="fp">
+        <aside class="panel fp-ctl">
+          <h3>ฝากใคร</h3>
+          <div id="pet-list" class="pl"></div>
+          <form id="search-form" class="dates">
+            <label>วันที่เข้าพัก <input type="date" id="s-start" required></label>
+            <label>วันที่ออก <input type="date" id="s-end" required></label>
+          </form>
+          <p id="s-sum" class="sum-line"></p>
+          <div class="legend">
+            <span><i class="sw free"></i>ว่าง</span>
+            <span><i class="sw busy"></i>ไม่ว่างในช่วงนี้</span>
+            <span><i class="sw off"></i>ปิดปรับปรุง</span>
+            <span><i class="sw sel"></i>ห้องที่เลือก</span>
+            <span><i class="sw now"></i>มีสัตว์พักอยู่ตอนนี้</span>
+          </div>
+        </aside>
+        <div id="plan" class="plan"></div>
+        <aside id="fp-detail" class="panel fp-det"></aside>
       </div>
     </section>
 
     <section id="page-bookings" class="page hidden">
-      <h2>การจองของฉัน</h2>
-      <p class="note">จองใหม่จะอยู่สถานะ “รอยืนยัน” จนกว่าพนักงานจะยืนยัน ยกเลิกได้ก่อนวันเช็กอิน</p>
-      <div id="bookings-wrap" class="table-wrap"></div>
+      <div class="head-row">
+        <div><h2>การจองของฉัน</h2><p class="note">การจองใหม่รอพนักงานยืนยัน ยกเลิกได้เองก่อนวันเช็กอิน</p></div>
+        <div class="seg" id="bk-filter"><button data-f="all" class="on">ทั้งหมด</button><button data-f="up">กำลังจะถึง</button><button data-f="past">ที่ผ่านมา</button></div>
+      </div>
+      <div id="bookings-wrap" class="bks"></div>
     </section>
 
     <section id="page-pets" class="page hidden">
-      <div class="head-row"><h2>สัตว์เลี้ยงของฉัน</h2><button class="btn primary" id="pet-add">เพิ่มสัตว์เลี้ยง</button></div>
-      <div id="pets-wrap" class="table-wrap"></div>
+      <div class="head-row"><div><h2>สัตว์เลี้ยงของฉัน</h2><p class="note" id="pets-note"></p></div><button class="btn primary" id="pet-add">เพิ่มสัตว์เลี้ยง</button></div>
+      <div id="pets-wrap" class="pets"></div>
     </section>
   </main>
 </div>
@@ -138,6 +161,7 @@
 <dialog id="book-dialog">
   <form id="book-form" method="dialog">
     <h3>ยืนยันการจองห้อง <span id="bk-room"></span></h3>
+    <div class="dlg-art" id="bk-art"></div>
     <dl class="sum">
       <dt>ประเภทห้อง</dt><dd id="bk-type"></dd>
       <dt>สัตว์เลี้ยง</dt><dd id="bk-pet"></dd>
@@ -171,6 +195,7 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="js/config.js"></script>
 <script src="js/utils.js"></script>
+<script src="js/art.js"></script>
 <script src="js/connect.js"></script>
 <script src="js/auth-ui.js"></script>
 <script src="js/customer/pets.js"></script>

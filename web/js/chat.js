@@ -67,7 +67,7 @@ const Chat = (() => {
     busy = true; $("#chat-send").disabled = true; $("#chat-input").value = "";
     addUser(question);
     const status = document.createElement("div");
-    status.className = "msg status"; status.textContent = "⏳ กำลังประมวลผล..."; box().appendChild(status); scroll();
+    status.className = "msg status"; status.innerHTML = '<span class="dots"><i></i><i></i><i></i></span>กำลังค้นข้อมูลจากฐานข้อมูล'; box().appendChild(status); scroll();
     try {
       const { data, error } = await sb.functions.invoke("chat", { body: { question } });
       if (error) {
@@ -78,11 +78,11 @@ const Chat = (() => {
       status.remove();
       const m = addBot(data.answer || "(ไม่มีคำตอบ)", data.blocked);
       if (data.evidence?.length) m.insertAdjacentHTML("beforeend", evidenceHtml(data.evidence));
-      if (data.model) m.insertAdjacentHTML("beforeend", `<div class="muted small">โมเดล: ${esc(data.model)}</div>`);
+      if (data.model) m.insertAdjacentHTML("beforeend", `<div class="model-line">โมเดล ${esc(data.model)} · บันทึกใน chat_logs แล้ว</div>`);
       scroll();
     } catch (e) {
       status.remove();
-      addBot("⚠️ " + (e.message || "ระบบ Chat ขัดข้อง"), true);
+      addBot("ระบบ Chat ขัดข้อง: " + (e.message || "ไม่ทราบสาเหตุ"), true);
     } finally { busy = false; $("#chat-send").disabled = false; $("#chat-input").focus(); }
   }
 

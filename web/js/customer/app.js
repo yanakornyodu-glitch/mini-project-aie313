@@ -25,7 +25,9 @@ async function enterApp(session) {
     toast("อีเมลนี้เป็นอีเมลผู้ดูแล แต่บัญชียังไม่ได้รับสิทธิ์ Admin — ตรวจว่าอีเมลอยู่ในตาราง admin_emails และยืนยันอีเมลแล้ว", "error", 9000);
   state.customerId = cid.data ?? null;
   if (!state.customerId) return showView("notcust");   // บัญชีทีมงานไม่ใช้หน้านี้
-  $("#user-name").textContent = prof?.full_name || session.user.email;
+  const shown = prof?.full_name || session.user.email;
+  $("#user-name").textContent = shown;
+  $("#user-av").textContent = shown.trim().replace(/^[เแโใไ]/, "").charAt(0).toUpperCase();   // ข้ามสระหน้าของชื่อไทย
   showView("app");
   if (cameFromEmailLink && !enterApp.welcomed) { enterApp.welcomed = true; toast("ยืนยันอีเมลสำเร็จ ยินดีต้อนรับ", "success", 6000); }
   await Pets.load();

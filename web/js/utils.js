@@ -17,6 +17,25 @@ function toast(msg, type = "info", ms = 4500) {
   setTimeout(() => d.remove(), ms);
 }
 
+// กล่องยืนยันแทน confirm() ของเบราว์เซอร์ -> Promise<boolean>
+// ข้อความใส่ผ่าน textContent จึงส่งค่าจากฐานข้อมูลเข้ามาได้โดยไม่ต้อง esc()
+function confirmBox(message, { title = "ยืนยันการทำรายการ", ok = "ยืนยัน", danger = true } = {}) {
+  return new Promise((resolve) => {
+    const d = document.createElement("dialog");
+    d.className = "ask";
+    d.innerHTML = `<h3></h3><p></p><div class="actions"><button type="button" class="btn" data-v="0">ยกเลิก</button><button type="button" class="btn ${danger ? "danger-fill" : "primary"}" data-v="1"></button></div>`;
+    d.querySelector("h3").textContent = title;
+    d.querySelector("p").textContent = message;
+    d.querySelector('[data-v="1"]').textContent = ok;
+    const done = (v) => { d.close(); d.remove(); resolve(v); };
+    d.querySelectorAll("button").forEach((b) => b.addEventListener("click", () => done(b.dataset.v === "1")));
+    d.addEventListener("cancel", (e) => { e.preventDefault(); done(false); });
+    document.body.appendChild(d);
+    d.showModal();
+    d.querySelector('[data-v="0"]').focus();
+  });
+}
+
 // แปลง error จาก Postgres/Supabase เป็นข้อความที่เข้าใจง่าย
 function errMsg(e) {
   if (!e) return "เกิดข้อผิดพลาด";

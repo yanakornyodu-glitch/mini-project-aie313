@@ -27,7 +27,7 @@ async function onSetupSubmit(e) {
 
 // เรียกจากหน้า "ตั้งค่า" (ใช้ได้เมื่อค่าเชื่อมต่อมาจากเบราว์เซอร์ ไม่ใช่จาก config.js)
 async function changeProject() {
-  if (!confirm("ต้องการเปลี่ยนโปรเจกต์ Supabase ใช่ไหม? (จะออกจากระบบ)")) return;
+  if (!await confirmBox("ระบบจะออกจากระบบและลบค่าเชื่อมต่อที่จำไว้ในเบราว์เซอร์นี้", { title: "เปลี่ยนโปรเจกต์ Supabase?", ok: "เปลี่ยนโปรเจกต์" })) return;
   try { await sb?.auth.signOut(); } catch { /* ignore */ }
   Connect.clear();
   location.replace("admin.html");
@@ -42,14 +42,16 @@ async function enterApp(session) {
     $("#denied-email").textContent = session.user.email;
     return showView("denied");
   }
-  $("#user-name").textContent = data.full_name || session.user.email;
-  $("#user-role").textContent = "👑 admin";
+  const shown = data.full_name || session.user.email;
+  $("#user-name").textContent = shown;
+  $("#user-av").textContent = shown.trim().replace(/^[เแโใไ]/, "").charAt(0).toUpperCase();   // ข้ามสระหน้าของชื่อไทย
+  $("#user-role").textContent = "admin";
   showView("app");
 
   // หน้าลูกค้าส่ง ?welcome=1 มาเมื่อเพิ่งกดลิงก์ยืนยันอีเมล
   if (new URLSearchParams(location.search).has("welcome")) {
     history.replaceState(null, "", location.pathname);
-    toast("ยืนยันอีเมลสำเร็จ — คุณได้รับสิทธิ์ Admin 👑", "success", 7000);
+    toast("ยืนยันอีเมลสำเร็จ คุณได้รับสิทธิ์ Admin แล้ว", "success", 7000);
   }
   goto(currentPage);
   warnIfAutoconfirm();

@@ -11,7 +11,7 @@ const Settings = (() => {
       ? tableHtml(data, { actions: (r) => `<button class="btn small danger" data-del="${esc(r.email)}">ลบ</button>` })
       : '<div class="empty">ยังไม่มีอีเมล — ตอนนี้ผู้ที่ยืนยันอีเมลเป็นคนแรกจะได้เป็น Admin (โหมดเริ่มต้น)</div>';
     $$("[data-del]", wrap).forEach((b) => b.addEventListener("click", async () => {
-      if (!confirm(`ลบ ${b.dataset.del} ออกจากอีเมลผู้ดูแล?\n(ไม่ได้ลด role ของผู้ใช้ที่เป็น admin อยู่แล้ว — ไปเปลี่ยนที่หน้าจัดการผู้ใช้)`)) return;
+      if (!await confirmBox(`ลบ ${b.dataset.del} ออกจากอีเมลผู้ดูแล (ไม่ได้ลด role ของผู้ใช้ที่เป็น admin อยู่แล้ว ให้ไปเปลี่ยนที่หน้าจัดการผู้ใช้)`, { title: "ลบอีเมลผู้ดูแล?", ok: "ลบ" })) return;
       const { error: e } = await sb.from("admin_emails").delete().eq("email", b.dataset.del);
       if (e) return toast(errMsg(e), "error");
       toast("ลบแล้ว", "success"); loadEmails();

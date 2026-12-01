@@ -2,6 +2,7 @@
 // RLS (pets_owner_all) ให้ลูกค้าเห็น/แก้เฉพาะสัตว์ของตัวเอง
 const Pets = (() => {
   const TYPE_TH = { dog: "สุนัข", cat: "แมว", rabbit: "กระต่าย", bird: "นก", hamster: "แฮมสเตอร์", other: "อื่น ๆ" };
+  const MAX = 10;   // ตรงกับ trigger pets_limit ในฐานข้อมูล
   let list = [], editing = null;
 
   async function load() {
@@ -14,13 +15,19 @@ const Pets = (() => {
 
   function render() {
     const wrap = $("#pets-wrap");
-    if (!list.length) { wrap.innerHTML = '<div class="empty">ยังไม่มีสัตว์เลี้ยง กด “เพิ่มสัตว์เลี้ยง” เพื่อเริ่มจองห้อง</div>'; return; }
-    wrap.innerHTML = tableHtml(list.map((p) => ({ ...p, type: typeTh(p.type) })), {
-      cols: ["name", "type", "breed", "age"],
-      actions: (r) => `<button class="btn small" data-edit="${r.pet_id}">แก้ไข</button><button class="btn small danger" data-del="${r.pet_id}">ลบ</button>`,
-    });
-    $$("[data-edit]", wrap).forEach((b) => b.addEventListener("click", () => openForm(list.find((p) => p.pet_id === +b.dataset.edit))));
-    $$("[data-del]", wrap).forEach((b) => b.addEventListener("click", () => remove(+b.dataset.del)));
+    $("#pets-note").textContent = `${list.length} จาก ${MAX} ตัว · ชื่อสัตว์เลี้ยงในบัญชีเดียวกันต้องไม่ซ้ำกัน`;
+    $("#pet-add").disabled = list.length >= MAX;
+    const cards = list.map((p) => `<article class="panel pet-c">
+      <div class="pet-top"><div class="pet-av">${Art.pet(p.type)}</div>
+        <div><h3>${esc(p.name)}</h3><p class="muted">${esc(typeTh(p.type))} · ${esc(p.breed || "ไม่ระบุสายพันธุ์")} · ${p.age ?? "—"} ปี</p></div></div>
+      <div class="row"><button class="btn small primary" data-book="${p.pet_id}">จองห้องให้${esc(p.name)}</button><button class="btn small" data-edit="${p.pet_id}">แก้ไข</button><button class="btn small danger" data-del="${p.pet_id}">ลบ</button></div>
+    </article>`).join("");
+    const add = list.length < MAX ? '<button class="pet-new" type="button" data-new><span>+</span>เพิ่มสัตว์เลี้ยงตัวใหม่</button>' : "";
+    wrap.innerHTML = cards + add;
+    $$("[data-book]", wrap).forEach((b) => b.addEventListener("click", () => { Rooms.selectPet(Number(b.dataset.book)); goto("rooms"); }));
+    $$("[data-edit]", wrap).forEach((b) => b.addEventListener("click", () => openForm(list.find((p) => p.pet_id === Number(b.dataset.edit)))));
+    $$("[data-del]", wrap).forEach((b) => b.addEventListener("click", () => remove(Number(b.dataset.del))));
+    $("[data-new]", wrap)?.addEventListener("click", () => openForm());
   }
 
   function openForm(p = null) {
@@ -33,7 +40,7 @@ const Pets = (() => {
 
   async function remove(id) {
     const p = list.find((x) => x.pet_id === id);
-    if (!confirm(`ลบ ${p.name} ออกจากบัญชี?`)) return;
+    if (!await confirmBox(`ข้อมูลของ ${p.name} จะถูกลบออกจากบัญชี`, { title: `ลบ ${p.name}?`, ok: "ลบ" })) return;
     const { error } = await sb.from("pets").delete().eq("pet_id", id);
     if (error) return toast(error.code === "23503" ? `ลบ ${p.name} ไม่ได้ เพราะมีประวัติการจองหรือรักษาอยู่` : errMsg(error), "error", 6000);
     toast("ลบแล้ว", "success"); await load(); render(); Rooms.refreshPets();

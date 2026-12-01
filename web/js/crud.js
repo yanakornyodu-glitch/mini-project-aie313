@@ -97,8 +97,8 @@ const Crud = (() => {
   const canEdit = () => perm() === "full";
 
   function init() {
-    $("#crud-table").innerHTML = Object.entries(TABLES).map(([k, t]) => `<option value="${k}">${esc(t.label)} (${k})</option>`).join("");
-    $("#crud-table").addEventListener("change", () => select($("#crud-table").value));
+    $("#crud-tabs").innerHTML = Object.entries(TABLES).map(([k, t]) => `<button type="button" data-k="${k}">${esc(t.label)}<small>${k}</small></button>`).join("");
+    $$("#crud-tabs button").forEach((b) => b.addEventListener("click", () => select(b.dataset.k)));
     $("#crud-search").addEventListener("input", render);
     $("#crud-add").addEventListener("click", () => openForm(null));
     $("#modal-cancel").addEventListener("click", () => $("#modal").close());
@@ -108,7 +108,9 @@ const Crud = (() => {
   async function open() { await select(key || Object.keys(TABLES)[0]); }
 
   async function select(k) {
-    key = k; cfg = TABLES[k]; $("#crud-table").value = k; $("#crud-search").value = "";
+    key = k; cfg = TABLES[k]; $("#crud-search").value = "";
+    $$("#crud-tabs button").forEach((b) => b.classList.toggle("on", b.dataset.k === k));
+    $("#crud-title").innerHTML = `${esc(cfg.label)} <code>${k}</code>`;
     $("#crud-table-wrap").innerHTML = '<div class="empty">กำลังโหลด...</div>';
     // โหลด lookup ของ FK ทั้งหมดที่ตารางนี้ใช้ (ใช้ทั้งแสดงชื่อและทำ dropdown)
     lookups = {};
@@ -221,7 +223,7 @@ const Crud = (() => {
   }
 
   async function remove(id) {
-    if (!confirm(`ยืนยันลบแถว ${cfg.pk} = ${id} ?`)) return;
+    if (!await confirmBox(`ลบแถว ${cfg.pk} = ${id} ออกจากตาราง ${cfg.label} ถ้ามีตารางอื่นอ้างอิงแถวนี้อยู่ ฐานข้อมูลจะไม่ยอมให้ลบ`, { title: "ลบแถวนี้?", ok: "ลบแถว" })) return;
     const row = rows.find((r) => String(r[cfg.pk]) === String(id));
     const { data, error } = await sb.from(key).delete().eq(cfg.pk, id).select();
     if (error) return toast(errMsg(error), "error", 7000);

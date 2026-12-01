@@ -11,7 +11,7 @@ Stack: Supabase (PostgreSQL 15+, Auth, RLS, Edge Function) · HTML/CSS/JavaScrip
 web/index.html            หน้าเข้าสู่ระบบเดียวของทุกคน + หน้าลูกค้า: สัตว์เลี้ยง, ดูสถานะห้อง, จองห้อง, การจองของฉัน (role admin -> ส่งไป admin.html)
 web/admin.html            หน้าหลังบ้าน (ไม่มี login ของตัวเอง ไม่มี session -> กลับ index.html): Dashboard/CRUD/Views/ผู้ใช้/ตั้งค่า/Chat
 web/js/config.js          ADMIN_EMAILS, SUPABASE_URL, SUPABASE_KEY (Publishable เท่านั้น)
-web/js/{utils,connect,auth-ui}.js   ใช้ร่วมสองหน้า
+web/js/{utils,connect,auth-ui,art}.js   ใช้ร่วมสองหน้า (art = ภาพ SVG สัตว์เลี้ยง/ห้อง)
 web/js/customer/*.js      app, rooms, bookings, pets (หน้าลูกค้า)
 web/js/{admin-app,settings,admin,crud,views,dashboard,chat}.js   หน้าหลังบ้าน
 web/css/customer.css      หน้าลูกค้า   web/css/style.css   หน้าหลังบ้าน
@@ -41,14 +41,16 @@ sql/01_schema … 05_admin, analysis_queries.sql
 - Seed: ม.ค. 2025 – 13 พ.ย. 2026, ห้ามมีเหตุการณ์หลัง "ตอนนี้"; ลูกค้าหลายตัวเช็กอินวันเดียวกันห่างกันไม่กี่นาที; อีเมล seed เป็น `@pawhouse.example` / `@example.com`
 
 ## Frontend — แนวทางเขียนโค้ด
-- Script แบบ classic `<script src>` (ไม่ใช่ module) แชร์ global: `sb` (supabase client), `state`, `CONFIG`, helper `$`, `$$`, `esc`, `toast`, `errMsg`, `tableHtml`, `THB`
+- Script แบบ classic `<script src>` (ไม่ใช่ module) แชร์ global: `sb` (supabase client), `state`, `CONFIG`, helper `$`, `$$`, `esc`, `toast`, `errMsg`, `tableHtml`, `THB`, `confirmBox` (ใช้แทน `confirm()`), `Art.pet/room`
 - แต่ละหน้าย่อยเป็น IIFE คืน object (`const Rooms = (() => { … return { init, open }; })();`) และมี `init()` ผูก event ครั้งเดียว
 - โหลด supabase-js@2 และ Chart.js จาก CDN; ห้ามเพิ่ม build step / npm dependency ในเว็บ
 - **escape ทุกค่าจากฐานข้อมูลด้วย `esc()`** ก่อนใส่ใน `innerHTML`
 - แปลง error ด้วย `errMsg()` (map 23P01/23503/23505/23514/23502/42501 เป็นภาษาไทย); error จาก RPC ที่ RAISE ภาษาไทยแล้วใช้ `error.message` ได้เลย
 - อย่าเรียก Supabase ตรงๆ ใน callback ของ `onAuthStateChange` — ใช้ `setTimeout(…, 0)`
 - Connection: `config.js` ก่อน ถ้าว่างจึงใช้ localStorage key `pawhouse_supabase`; `Connect.checkKey()` ปฏิเสธ secret/service_role
-- ดีไซน์หน้าลูกค้า: แนวคิด "กระดานกุญแจโรงแรม" สี Ink `#12302E`, Lagoon `#0B6B63`, Mist `#EAF1EF`, Brass `#B7832F`, Rose `#B3365B`, Slate `#64748B`; ฟอนต์ Mitr (หัวข้อ) + IBM Plex Sans Thai (เนื้อหา) — รักษาโทนนี้
+- ดีไซน์ทั้งสองหน้า: แนวคิด "ผังอาคาร" (แปลนสถาปนิก) พื้นขาวลายตาราง เส้นหมึก 1.5px มุมเกือบเหลี่ยม (3–4px) สี Ink `#0E1A2B`, Blue `#1D3FD1`, Yellow `#FFE14D` (สิ่งที่เลือก/เมนูที่เปิด), Red `#D92D20`, Mute `#55617A`; ฟอนต์ Bai Jamjuree (หัวข้อ) + Anuphan (เนื้อหา) — รักษาโทนนี้
+- หน้าจองห้องเป็นแปลนชั้นที่สร้างจาก `rooms_availability`: 1 ปีกต่อ `pet_group`, ห้องแต่ละประเภทแบ่งครึ่งสองฝั่งทางเดิน, ห้อง Deluxe กว้าง 2 ช่อง; ไม่ว่าง = ลายแรเงา, ปิดปรับปรุง = ลายไขว้แดง, เลือก = เหลือง
+- Dashboard: หัวข้อหน้า/หัวข้อกราฟเขียนเป็น "ผลการวิเคราะห์" ที่คำนวณจากข้อมูล ค่าสูงสุดสีน้ำเงิน ค่าอื่นสีเทา `#C3CADB`
 
 ## Edge Function (Chat)
 - `supabase/functions/chat/index.ts`: รับ JWT ผู้ใช้ → `auth.getUser()` → สร้าง client ด้วย JWT ผู้ใช้ (RLS ทำงาน) → Gemini function calling วนสูงสุด 4 รอบ
