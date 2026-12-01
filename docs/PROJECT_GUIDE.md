@@ -301,6 +301,8 @@ Deploy ด้วย `--no-verify-jwt` เพราะ function ตรวจ JWT 
 | `AIE313_Report_PawHouse.docx` | รายงานตาม Template อาจารย์ (ยังต้องเติม ชื่อ-รหัส, ภาพหน้าจอ, ผลทดสอบจริง) |
 | `PawHouse_Dataset.zip` | Dataset: CSV ของ 14 ตาราง + 8 View |
 | `PROJECT_GUIDE.md` | ไฟล์นี้ |
+| `PawHouse_Project_Guide.pdf` | ไฟล์นี้ในรูปแบบ PDF ไว้อ่าน/พิมพ์ |
+| `PawHouse_QA.pdf` | ชุดคำถามเตรียมนำเสนอ: คำถามเดโม Chat, ตัวเลขที่ควรจำ, คำถามส่วนกลุ่มและรายคนพร้อมคำตอบ, สูตรแก้ SQL สด |
 | `report-tools/` | เครื่องมือสร้างรายงานและ Dataset ใหม่ (ดู README ในโฟลเดอร์) |
 
 สไลด์นำเสนออยู่บน claude.ai (ไม่ได้อยู่ใน repo): https://claude.ai/artifact/8U9xA2nsLgcGW9QMFewVX2
