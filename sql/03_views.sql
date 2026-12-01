@@ -35,8 +35,9 @@ CREATE OR REPLACE VIEW v_room_type_performance WITH (security_invoker = true) AS
 SELECT  r.room_type,
         COUNT(DISTINCT r.room_id)                                   AS total_rooms,
         COUNT(b.booking_id)                                         AS total_bookings,
-        COALESCE(SUM(GREATEST(b.end_date - b.start_date, 1)), 0)    AS total_nights,
-        COALESCE(SUM(GREATEST(b.end_date - b.start_date, 1) * r.price_per_night), 0) AS revenue
+        -- FILTER: ห้องที่ไม่มีการจอง (b เป็น NULL จาก LEFT JOIN) ต้องไม่ถูกนับ เพราะ GREATEST(NULL, 1) = 1
+        COALESCE(SUM(GREATEST(b.end_date - b.start_date, 1)) FILTER (WHERE b.booking_id IS NOT NULL), 0) AS total_nights,
+        COALESCE(SUM(GREATEST(b.end_date - b.start_date, 1) * r.price_per_night) FILTER (WHERE b.booking_id IS NOT NULL), 0) AS revenue
 FROM    rooms r
 LEFT JOIN bookings b ON b.room_id = r.room_id AND b.status <> 'cancelled'
 GROUP BY r.room_type;
